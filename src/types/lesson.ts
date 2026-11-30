@@ -81,7 +81,8 @@ export type LessonTerminalPreset =
   | "memory-and-swap"
   | "disk-io-performance"
   | "process-performance"
-  | "system-load-and-bottlenecks";
+  | "system-load-and-bottlenecks"
+  | "network-performance";
 
 export type LessonBlock =
   | {
@@ -281,7 +282,13 @@ export type LessonBlock =
         | "system-load-and-bottlenecks-timeline"
         | "system-load-and-bottlenecks-assessment"
         | "system-load-and-bottlenecks-knowledge-check"
-        | "system-load-and-bottlenecks-quiz";
+        | "system-load-and-bottlenecks-quiz"
+        | "network-performance-dashboard"
+        | "network-performance-practice"
+        | "network-performance-timeline"
+        | "network-performance-assessment"
+        | "network-performance-knowledge-check"
+        | "network-performance-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.

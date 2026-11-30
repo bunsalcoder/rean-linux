@@ -539,7 +539,7 @@ export const systemLoadAndBottlenecksLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson, **Network Performance Troubleshooting**, is coming soon at `/learn/performance/network-performance`. It covers diagnosing latency, packet loss, and throughput using connection and interface statistics.",
+          text: "Continue in [**Network Performance Troubleshooting**](/learn/performance/network-performance) — latency, throughput, packet loss, DNS delay, TCP sockets, and a systematic network investigation workflow.",
         },
       ],
     },
@@ -552,7 +552,6 @@ export const systemLoadAndBottlenecksLesson = {
     next: {
       label: "Network Performance Troubleshooting",
       href: "/learn/performance/network-performance",
-      unavailable: true,
     },
   },
 } as const satisfies Lesson;

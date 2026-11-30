@@ -299,6 +299,15 @@ import {
   type SimulatedLoadState,
 } from "@/lib/simulate-system-load-and-bottlenecks";
 import {
+  createInitialNetPerfState,
+  DEFAULT_NETPERF_SUGGESTIONS,
+  formatNetPerfPrompt,
+  isNetPerfConditionId,
+  simulateNetPerfCommand,
+  type NetPerfConditionId,
+  type SimulatedNetPerfState,
+} from "@/lib/simulate-network-performance";
+import {
   formatUsersIdentityPrompt,
   simulateUsersIdentityCommand,
 } from "@/lib/simulate-users-identity";
@@ -641,6 +650,8 @@ const DEFAULT_PROCESS_PERFORMANCE_SUGGESTIONS_LIST =
 
 const DEFAULT_SYSTEM_LOAD_SUGGESTIONS_LIST = DEFAULT_SYSTEM_LOAD_SUGGESTIONS;
 
+const DEFAULT_NETPERF_SUGGESTIONS_LIST = DEFAULT_NETPERF_SUGGESTIONS;
+
 const DEFAULT_DISK_IO_SUGGESTIONS_LIST = DEFAULT_DISK_IO_SUGGESTIONS;
 
 type HistoryEntry = {
@@ -663,7 +674,7 @@ type TerminalSimulatorProps = {
   /**
    * Enable the in-memory filesystem command set (pwd/ls/cd/mkdir/...).
    * When omitted, the simpler Lesson 04 command set is used.
-   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, or `systemLoadAndBottlenecks` is true.
+   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, `systemLoadAndBottlenecks`, or `networkPerformance` is true.
    */
   filesystem?: boolean | SimulatedFsState;
   /**
@@ -879,6 +890,12 @@ type TerminalSimulatorProps = {
    * Frontend-only simulated metrics — never reads host CPU, memory, disk, or network.
    */
   systemLoadAndBottlenecks?: boolean | LoadConditionId;
+  /**
+   * Enable the network performance command set with selectable scenarios.
+   * Pass a condition id, or `true` for the healthy baseline.
+   * Frontend-only simulated metrics — never accesses host interfaces, sockets, or DNS.
+   */
+  networkPerformance?: boolean | NetPerfConditionId;
   onFsChange?: (state: SimulatedFsState) => void;
   onPermissionsChange?: (state: SimulatedPermissionsState) => void;
   onOwnershipChange?: (state: SimulatedOwnershipState) => void;
@@ -927,6 +944,7 @@ type TerminalSimulatorProps = {
     state: SimulatedProcessPerformanceState,
   ) => void;
   onSystemLoadAndBottlenecksChange?: (state: SimulatedLoadState) => void;
+  onNetworkPerformanceChange?: (state: SimulatedNetPerfState) => void;
   onCommand?: (command: string, state: SimulatedFsState) => void;
   /** Fires for every non-empty command in any simulator mode. */
   onCommandRun?: (command: string) => void;
@@ -1311,6 +1329,21 @@ function resolveInitialSystemLoadAndBottlenecks(
   return createInitialLoadState("healthy");
 }
 
+function resolveInitialNetworkPerformance(
+  networkPerformance: boolean | NetPerfConditionId | undefined,
+): SimulatedNetPerfState | null {
+  if (!networkPerformance) {
+    return null;
+  }
+  if (networkPerformance === true) {
+    return createInitialNetPerfState("healthy");
+  }
+  if (isNetPerfConditionId(networkPerformance)) {
+    return createInitialNetPerfState(networkPerformance);
+  }
+  return createInitialNetPerfState("healthy");
+}
+
 function TerminalShellFrame({
   title,
   className,
@@ -1390,6 +1423,7 @@ export function TerminalSimulator({
   diskIoPerformance = false,
   processPerformance = false,
   systemLoadAndBottlenecks = false,
+  networkPerformance = false,
   onFsChange,
   onPermissionsChange,
   onOwnershipChange,
@@ -1428,6 +1462,7 @@ export function TerminalSimulator({
   onDiskIoPerformanceChange,
   onProcessPerformanceChange,
   onSystemLoadAndBottlenecksChange,
+  onNetworkPerformanceChange,
   onCommand,
   onCommandRun,
   suggestionsLabel = "Try a command",
@@ -1480,7 +1515,8 @@ export function TerminalSimulator({
     Boolean(memoryAndSwap) ||
     Boolean(diskIoPerformance) ||
     Boolean(processPerformance) ||
-    Boolean(systemLoadAndBottlenecks);
+    Boolean(systemLoadAndBottlenecks) ||
+    Boolean(networkPerformance);
 
   const [fsState, setFsState] = useState<SimulatedFsState | null>(() =>
     specializedMode ? null : resolveInitialFs(filesystem),
@@ -1633,6 +1669,10 @@ export function TerminalSimulator({
     useState<SimulatedLoadState | null>(() =>
       resolveInitialSystemLoadAndBottlenecks(systemLoadAndBottlenecks),
     );
+  const [networkPerformanceState, setNetworkPerformanceState] =
+    useState<SimulatedNetPerfState | null>(() =>
+      resolveInitialNetworkPerformance(networkPerformance),
+    );
   const fsRef = useRef(fsState);
   const permissionsRef = useRef(permissionsState);
   const ownershipRef = useRef(ownershipState);
@@ -1675,6 +1715,7 @@ export function TerminalSimulator({
   const diskIoPerformanceRef = useRef(diskIoPerformanceState);
   const processPerformanceRef = useRef(processPerformanceState);
   const systemLoadAndBottlenecksRef = useRef(systemLoadAndBottlenecksState);
+  const networkPerformanceRef = useRef(networkPerformanceState);
   const onFsChangeRef = useRef(onFsChange);
   const onPermissionsChangeRef = useRef(onPermissionsChange);
   const onOwnershipChangeRef = useRef(onOwnershipChange);
@@ -1733,6 +1774,7 @@ export function TerminalSimulator({
   const onSystemLoadAndBottlenecksChangeRef = useRef(
     onSystemLoadAndBottlenecksChange,
   );
+  const onNetworkPerformanceChangeRef = useRef(onNetworkPerformanceChange);
   const onCommandRef = useRef(onCommand);
   const onCommandRunRef = useRef(onCommandRun);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -1745,98 +1787,102 @@ export function TerminalSimulator({
     suggestions ??
     (identity
       ? DEFAULT_IDENTITY_SUGGESTIONS
-      : systemLoadAndBottlenecks
-        ? DEFAULT_SYSTEM_LOAD_SUGGESTIONS_LIST
-        : processPerformance
-          ? DEFAULT_PROCESS_PERFORMANCE_SUGGESTIONS_LIST
-          : diskIoPerformance
-            ? DEFAULT_DISK_IO_SUGGESTIONS_LIST
-            : memoryAndSwap
-              ? DEFAULT_MEMORY_AND_SWAP_SUGGESTIONS_LIST
-              : cpuMonitoring
-                ? DEFAULT_CPU_MONITORING_SUGGESTIONS_LIST
-                : performanceFundamentals
-                  ? DEFAULT_PERFORMANCE_FUNDAMENTALS_SUGGESTIONS_LIST
-                  : securityIncidentResponse
-                    ? DEFAULT_SECURITY_INCIDENT_RESPONSE_SUGGESTIONS_LIST
-                    : securityMandatoryAccessControl
-                      ? DEFAULT_SECURITY_MAC_SUGGESTIONS_LIST
-                      : securityAuthenticationPam
-                        ? DEFAULT_SECURITY_AUTH_PAM_SUGGESTIONS_LIST
-                        : securityAuditing
-                          ? DEFAULT_SECURITY_AUDITING_SUGGESTIONS_LIST
-                          : securityUpdates
-                            ? DEFAULT_SECURITY_UPDATES_SUGGESTIONS
-                            : securityFirewallHardening
-                              ? DEFAULT_SECURITY_FIREWALL_HARDENING_SUGGESTIONS
-                              : securitySshHardening
-                                ? DEFAULT_SECURITY_SSH_HARDENING_SUGGESTIONS
-                                : securityPrivilegeManagement
-                                  ? DEFAULT_SECURITY_PRIVILEGE_MANAGEMENT_SUGGESTIONS
-                                  : securityPermissionsAcls
-                                    ? DEFAULT_SECURITY_PERMISSIONS_ACLS_SUGGESTIONS
-                                    : securityAccessControl
-                                      ? DEFAULT_SECURITY_ACCESS_CONTROL_SUGGESTIONS
-                                      : securityFundamentals
-                                        ? DEFAULT_SECURITY_FUNDAMENTALS_SUGGESTIONS
-                                        : backupsAndRecovery
-                                          ? DEFAULT_BACKUPS_SUGGESTIONS
-                                          : systemMonitoring
-                                            ? DEFAULT_SYSTEM_MONITORING_SUGGESTIONS
-                                            : scheduledTasks
-                                              ? DEFAULT_SCHEDULED_TASKS_SUGGESTIONS
-                                              : firewallBasics
-                                                ? DEFAULT_FIREWALL_SUGGESTIONS
-                                                : sshRemoteAccess
-                                                  ? DEFAULT_SSH_SUGGESTIONS
-                                                  : networkTroubleshooting
-                                                    ? DEFAULT_NETWORK_TROUBLESHOOTING_SUGGESTIONS
-                                                    : networking
-                                                      ? DEFAULT_NETWORKING_SUGGESTIONS
-                                                      : diskUsage
-                                                        ? DEFAULT_DISK_USAGE_SUGGESTIONS
-                                                        : journal
-                                                          ? DEFAULT_JOURNAL_SUGGESTIONS
-                                                          : services
-                                                            ? DEFAULT_SERVICES_SUGGESTIONS
-                                                            : bashScripting
-                                                              ? DEFAULT_BASH_SCRIPTING_SUGGESTIONS
-                                                              : shellBasics
-                                                                ? DEFAULT_SHELL_BASICS_SUGGESTIONS
-                                                                : textProcessing
-                                                                  ? DEFAULT_TEXT_PROCESSING_SUGGESTIONS
-                                                                  : searching
-                                                                    ? DEFAULT_SEARCH_SUGGESTIONS
-                                                                    : pipes
-                                                                      ? DEFAULT_PIPES_SUGGESTIONS
-                                                                      : environment
-                                                                        ? DEFAULT_ENV_SUGGESTIONS
-                                                                        : packages
-                                                                          ? DEFAULT_PACKAGES_SUGGESTIONS
-                                                                          : processes
-                                                                            ? DEFAULT_PROCESSES_SUGGESTIONS
-                                                                            : ownership
-                                                                              ? DEFAULT_OWNERSHIP_SUGGESTIONS
-                                                                              : permissions
-                                                                                ? DEFAULT_PERMISSIONS_SUGGESTIONS
-                                                                                : useFilesystem
-                                                                                  ? DEFAULT_FS_SUGGESTIONS
-                                                                                  : DEFAULT_SUGGESTIONS);
+      : networkPerformance
+        ? DEFAULT_NETPERF_SUGGESTIONS_LIST
+        : systemLoadAndBottlenecks
+          ? DEFAULT_SYSTEM_LOAD_SUGGESTIONS_LIST
+          : processPerformance
+            ? DEFAULT_PROCESS_PERFORMANCE_SUGGESTIONS_LIST
+            : diskIoPerformance
+              ? DEFAULT_DISK_IO_SUGGESTIONS_LIST
+              : memoryAndSwap
+                ? DEFAULT_MEMORY_AND_SWAP_SUGGESTIONS_LIST
+                : cpuMonitoring
+                  ? DEFAULT_CPU_MONITORING_SUGGESTIONS_LIST
+                  : performanceFundamentals
+                    ? DEFAULT_PERFORMANCE_FUNDAMENTALS_SUGGESTIONS_LIST
+                    : securityIncidentResponse
+                      ? DEFAULT_SECURITY_INCIDENT_RESPONSE_SUGGESTIONS_LIST
+                      : securityMandatoryAccessControl
+                        ? DEFAULT_SECURITY_MAC_SUGGESTIONS_LIST
+                        : securityAuthenticationPam
+                          ? DEFAULT_SECURITY_AUTH_PAM_SUGGESTIONS_LIST
+                          : securityAuditing
+                            ? DEFAULT_SECURITY_AUDITING_SUGGESTIONS_LIST
+                            : securityUpdates
+                              ? DEFAULT_SECURITY_UPDATES_SUGGESTIONS
+                              : securityFirewallHardening
+                                ? DEFAULT_SECURITY_FIREWALL_HARDENING_SUGGESTIONS
+                                : securitySshHardening
+                                  ? DEFAULT_SECURITY_SSH_HARDENING_SUGGESTIONS
+                                  : securityPrivilegeManagement
+                                    ? DEFAULT_SECURITY_PRIVILEGE_MANAGEMENT_SUGGESTIONS
+                                    : securityPermissionsAcls
+                                      ? DEFAULT_SECURITY_PERMISSIONS_ACLS_SUGGESTIONS
+                                      : securityAccessControl
+                                        ? DEFAULT_SECURITY_ACCESS_CONTROL_SUGGESTIONS
+                                        : securityFundamentals
+                                          ? DEFAULT_SECURITY_FUNDAMENTALS_SUGGESTIONS
+                                          : backupsAndRecovery
+                                            ? DEFAULT_BACKUPS_SUGGESTIONS
+                                            : systemMonitoring
+                                              ? DEFAULT_SYSTEM_MONITORING_SUGGESTIONS
+                                              : scheduledTasks
+                                                ? DEFAULT_SCHEDULED_TASKS_SUGGESTIONS
+                                                : firewallBasics
+                                                  ? DEFAULT_FIREWALL_SUGGESTIONS
+                                                  : sshRemoteAccess
+                                                    ? DEFAULT_SSH_SUGGESTIONS
+                                                    : networkTroubleshooting
+                                                      ? DEFAULT_NETWORK_TROUBLESHOOTING_SUGGESTIONS
+                                                      : networking
+                                                        ? DEFAULT_NETWORKING_SUGGESTIONS
+                                                        : diskUsage
+                                                          ? DEFAULT_DISK_USAGE_SUGGESTIONS
+                                                          : journal
+                                                            ? DEFAULT_JOURNAL_SUGGESTIONS
+                                                            : services
+                                                              ? DEFAULT_SERVICES_SUGGESTIONS
+                                                              : bashScripting
+                                                                ? DEFAULT_BASH_SCRIPTING_SUGGESTIONS
+                                                                : shellBasics
+                                                                  ? DEFAULT_SHELL_BASICS_SUGGESTIONS
+                                                                  : textProcessing
+                                                                    ? DEFAULT_TEXT_PROCESSING_SUGGESTIONS
+                                                                    : searching
+                                                                      ? DEFAULT_SEARCH_SUGGESTIONS
+                                                                      : pipes
+                                                                        ? DEFAULT_PIPES_SUGGESTIONS
+                                                                        : environment
+                                                                          ? DEFAULT_ENV_SUGGESTIONS
+                                                                          : packages
+                                                                            ? DEFAULT_PACKAGES_SUGGESTIONS
+                                                                            : processes
+                                                                              ? DEFAULT_PROCESSES_SUGGESTIONS
+                                                                              : ownership
+                                                                                ? DEFAULT_OWNERSHIP_SUGGESTIONS
+                                                                                : permissions
+                                                                                  ? DEFAULT_PERMISSIONS_SUGGESTIONS
+                                                                                  : useFilesystem
+                                                                                    ? DEFAULT_FS_SUGGESTIONS
+                                                                                    : DEFAULT_SUGGESTIONS);
   const prompt = identity
     ? formatUsersIdentityPrompt()
-    : systemLoadAndBottlenecks
-      ? formatSystemLoadPrompt()
-      : processPerformance
-        ? formatProcessPerformancePrompt()
-        : diskIoPerformance
-          ? formatDiskIoPrompt()
-          : memoryAndSwap
-            ? formatMemoryAndSwapPrompt()
-            : cpuMonitoring
-              ? formatCpuMonitoringPrompt()
-              : performanceFundamentals
-                ? formatPerformanceFundamentalsPrompt()
-                : securityIncidentResponse
+    : networkPerformance
+      ? formatNetPerfPrompt()
+      : systemLoadAndBottlenecks
+        ? formatSystemLoadPrompt()
+        : processPerformance
+          ? formatProcessPerformancePrompt()
+          : diskIoPerformance
+            ? formatDiskIoPrompt()
+            : memoryAndSwap
+              ? formatMemoryAndSwapPrompt()
+              : cpuMonitoring
+                ? formatCpuMonitoringPrompt()
+                : performanceFundamentals
+                  ? formatPerformanceFundamentalsPrompt()
+                  : securityIncidentResponse
                   ? formatSecurityIncidentResponsePrompt()
                   : securityMandatoryAccessControl
                     ? formatMacPrompt(
@@ -2084,6 +2130,10 @@ export function TerminalSimulator({
   }, [onSystemLoadAndBottlenecksChange]);
 
   useEffect(() => {
+    onNetworkPerformanceChangeRef.current = onNetworkPerformanceChange;
+  }, [onNetworkPerformanceChange]);
+
+  useEffect(() => {
     onCommandRef.current = onCommand;
   }, [onCommand]);
 
@@ -2106,31 +2156,33 @@ export function TerminalSimulator({
             <span className="text-prompt select-none" aria-hidden="true">
               {identity
                 ? formatUsersIdentityPrompt()
-                : systemLoadAndBottlenecks
-                  ? formatSystemLoadPrompt()
-                  : processPerformance
-                    ? formatProcessPerformancePrompt()
-                    : diskIoPerformance
-                      ? formatDiskIoPrompt()
-                      : memoryAndSwap
-                        ? formatMemoryAndSwapPrompt()
-                        : cpuMonitoring
-                          ? formatCpuMonitoringPrompt()
-                          : performanceFundamentals
-                            ? formatPerformanceFundamentalsPrompt()
-                            : securityIncidentResponse
-                              ? formatSecurityIncidentResponsePrompt()
-                              : securityMandatoryAccessControl
-                                ? formatMacPrompt()
-                                : securityAuthenticationPam
-                                  ? formatAuthPamPrompt()
-                                  : securityAuditing
-                                    ? formatSecurityAuditingPrompt()
-                                    : securityUpdates
-                                      ? formatSecurityUpdatesPrompt()
-                                      : securityFirewallHardening
-                                        ? formatFirewallHardeningPrompt()
-                                        : securitySshHardening
+                : networkPerformance
+                  ? formatNetPerfPrompt()
+                  : systemLoadAndBottlenecks
+                    ? formatSystemLoadPrompt()
+                    : processPerformance
+                      ? formatProcessPerformancePrompt()
+                      : diskIoPerformance
+                        ? formatDiskIoPrompt()
+                        : memoryAndSwap
+                          ? formatMemoryAndSwapPrompt()
+                          : cpuMonitoring
+                            ? formatCpuMonitoringPrompt()
+                            : performanceFundamentals
+                              ? formatPerformanceFundamentalsPrompt()
+                              : securityIncidentResponse
+                                ? formatSecurityIncidentResponsePrompt()
+                                : securityMandatoryAccessControl
+                                  ? formatMacPrompt()
+                                  : securityAuthenticationPam
+                                    ? formatAuthPamPrompt()
+                                    : securityAuditing
+                                      ? formatSecurityAuditingPrompt()
+                                      : securityUpdates
+                                        ? formatSecurityUpdatesPrompt()
+                                        : securityFirewallHardening
+                                          ? formatFirewallHardeningPrompt()
+                                          : securitySshHardening
                                           ? formatSshHardeningPrompt()
                                           : securityPrivilegeManagement
                                             ? formatPrivilegePrompt()
@@ -2232,21 +2284,24 @@ export function TerminalSimulator({
     const currentDiskIo = diskIoPerformanceRef.current;
     const currentProcessPerformance = processPerformanceRef.current;
     const currentSystemLoad = systemLoadAndBottlenecksRef.current;
+    const currentNetworkPerformance = networkPerformanceRef.current;
     const currentPrompt = identity
       ? formatUsersIdentityPrompt()
-      : systemLoadAndBottlenecks
-        ? formatSystemLoadPrompt()
-        : processPerformance
-          ? formatProcessPerformancePrompt()
-          : diskIoPerformance
-            ? formatDiskIoPrompt()
-            : memoryAndSwap
-              ? formatMemoryAndSwapPrompt()
-              : cpuMonitoring
-                ? formatCpuMonitoringPrompt()
-                : performanceFundamentals
-                  ? formatPerformanceFundamentalsPrompt()
-                  : securityIncidentResponse
+      : networkPerformance
+        ? formatNetPerfPrompt()
+        : systemLoadAndBottlenecks
+          ? formatSystemLoadPrompt()
+          : processPerformance
+            ? formatProcessPerformancePrompt()
+            : diskIoPerformance
+              ? formatDiskIoPrompt()
+              : memoryAndSwap
+                ? formatMemoryAndSwapPrompt()
+                : cpuMonitoring
+                  ? formatCpuMonitoringPrompt()
+                  : performanceFundamentals
+                    ? formatPerformanceFundamentalsPrompt()
+                    : securityIncidentResponse
                     ? formatSecurityIncidentResponsePrompt()
                     : securityMandatoryAccessControl
                       ? formatMacPrompt(
@@ -2575,6 +2630,38 @@ export function TerminalSimulator({
       systemLoadAndBottlenecksRef.current = state;
       setSystemLoadAndBottlenecksState(state);
       onSystemLoadAndBottlenecksChangeRef.current?.(state);
+
+      if (result.kind === "clear") {
+        setHistory([]);
+        notifyCommandRun();
+        return;
+      }
+
+      if (result.kind === "empty") {
+        setHistory((prev) => [
+          ...prev,
+          { command: "", output: [], prompt: currentPrompt },
+        ]);
+        notifyCommandRun();
+        return;
+      }
+
+      setHistory((prev) => [
+        ...prev,
+        { command: raw, output: result.lines, prompt: currentPrompt },
+      ]);
+      notifyCommandRun();
+      return;
+    }
+
+    if (networkPerformance && currentNetworkPerformance) {
+      const { result, state } = simulateNetPerfCommand(
+        raw,
+        currentNetworkPerformance,
+      );
+      networkPerformanceRef.current = state;
+      setNetworkPerformanceState(state);
+      onNetworkPerformanceChangeRef.current?.(state);
 
       if (result.kind === "clear") {
         setHistory([]);
