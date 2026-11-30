@@ -78,7 +78,8 @@ export type LessonTerminalPreset =
   | "security-incident-response"
   | "performance-fundamentals"
   | "cpu-monitoring"
-  | "memory-and-swap";
+  | "memory-and-swap"
+  | "disk-io-performance";
 
 export type LessonBlock =
   | {
@@ -259,7 +260,13 @@ export type LessonBlock =
         | "memory-and-swap-allocation-lab"
         | "memory-and-swap-assessment"
         | "memory-and-swap-knowledge-check"
-        | "memory-and-swap-quiz";
+        | "memory-and-swap-quiz"
+        | "disk-io-performance-dashboard"
+        | "disk-io-performance-practice"
+        | "disk-io-performance-workload-lab"
+        | "disk-io-performance-assessment"
+        | "disk-io-performance-knowledge-check"
+        | "disk-io-performance-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.

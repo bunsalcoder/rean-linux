@@ -28,7 +28,6 @@ export const memoryAndSwapLesson = {
     next: {
       label: "Disk I/O Performance",
       href: "/learn/performance/disk-io-performance",
-      unavailable: true,
     },
   },
   intro: [

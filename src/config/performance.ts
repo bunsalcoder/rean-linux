@@ -141,7 +141,7 @@ export const performanceLessons: readonly PerformanceLesson[] = [
       "Measure disk throughput and IOPS, and recognize I/O latency and storage bottlenecks.",
     duration: "25–30 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/performance/disk-io-performance",
     topics: [
       "Throughput",
