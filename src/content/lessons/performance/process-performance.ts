@@ -28,8 +28,7 @@ export const processPerformanceLesson = {
     },
     next: {
       label: "System Load and Resource Bottlenecks",
-      href: "/learn/performance/system-load-bottlenecks",
-      unavailable: true,
+      href: "/learn/performance/system-load-and-bottlenecks",
     },
   },
   intro: [
@@ -451,7 +450,7 @@ export const processPerformanceLesson = {
         {
           type: "callout",
           title: "Next up: System Load and Resource Bottlenecks",
-          text: "System Load and Resource Bottlenecks is the next Stage 05 lesson. It will connect process-level signals to load average and whole-system saturation. It is not published yet.",
+          text: "[System Load and Resource Bottlenecks](/learn/performance/system-load-and-bottlenecks) is the next Stage 05 lesson. It connects process-level signals to load average and whole-system saturation — covering load vs CPU utilization, I/O-wait induced load, and a systematic bottleneck investigation workflow.",
         },
       ],
     },

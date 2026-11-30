@@ -181,6 +181,14 @@ import {
 } from "@/components/learn/process-performance-quiz";
 import { ProcessPerformanceSchedulingLab } from "@/components/learn/process-performance-scheduling-lab";
 import { ProcessPerformanceTree } from "@/components/learn/process-performance-tree";
+import { SystemLoadAndBottlenecksAssessment } from "@/components/learn/system-load-and-bottlenecks-assessment";
+import { SystemLoadAndBottlenecksDashboard } from "@/components/learn/system-load-and-bottlenecks-dashboard";
+import { SystemLoadAndBottlenecksPractice } from "@/components/learn/system-load-and-bottlenecks-practice";
+import {
+  SystemLoadAndBottlenecksKnowledgeCheck,
+  SystemLoadAndBottlenecksQuiz,
+} from "@/components/learn/system-load-and-bottlenecks-quiz";
+import { SystemLoadAndBottlenecksTimeline } from "@/components/learn/system-load-and-bottlenecks-timeline";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -244,7 +252,8 @@ function resolveTerminalFilesystem(
     preset === "cpu-monitoring" ||
     preset === "memory-and-swap" ||
     preset === "disk-io-performance" ||
-    preset === "process-performance"
+    preset === "process-performance" ||
+    preset === "system-load-and-bottlenecks"
   ) {
     return undefined;
   }
@@ -415,6 +424,9 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           memoryAndSwap={block.preset === "memory-and-swap"}
           diskIoPerformance={block.preset === "disk-io-performance"}
           processPerformance={block.preset === "process-performance"}
+          systemLoadAndBottlenecks={
+            block.preset === "system-load-and-bottlenecks"
+          }
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -765,6 +777,24 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "process-performance-quiz") {
         return <ProcessPerformanceQuiz />;
+      }
+      if (block.id === "system-load-and-bottlenecks-dashboard") {
+        return <SystemLoadAndBottlenecksDashboard />;
+      }
+      if (block.id === "system-load-and-bottlenecks-practice") {
+        return <SystemLoadAndBottlenecksPractice />;
+      }
+      if (block.id === "system-load-and-bottlenecks-timeline") {
+        return <SystemLoadAndBottlenecksTimeline />;
+      }
+      if (block.id === "system-load-and-bottlenecks-assessment") {
+        return <SystemLoadAndBottlenecksAssessment />;
+      }
+      if (block.id === "system-load-and-bottlenecks-knowledge-check") {
+        return <SystemLoadAndBottlenecksKnowledgeCheck />;
+      }
+      if (block.id === "system-load-and-bottlenecks-quiz") {
+        return <SystemLoadAndBottlenecksQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
