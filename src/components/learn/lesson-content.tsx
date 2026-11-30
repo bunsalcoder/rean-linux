@@ -172,6 +172,15 @@ import {
   DiskIoPerformanceKnowledgeCheck,
   DiskIoPerformanceQuiz,
 } from "@/components/learn/disk-io-performance-quiz";
+import { ProcessPerformanceAssessment } from "@/components/learn/process-performance-assessment";
+import { ProcessPerformanceDashboard } from "@/components/learn/process-performance-dashboard";
+import { ProcessPerformancePractice } from "@/components/learn/process-performance-practice";
+import {
+  ProcessPerformanceKnowledgeCheck,
+  ProcessPerformanceQuiz,
+} from "@/components/learn/process-performance-quiz";
+import { ProcessPerformanceSchedulingLab } from "@/components/learn/process-performance-scheduling-lab";
+import { ProcessPerformanceTree } from "@/components/learn/process-performance-tree";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -234,7 +243,8 @@ function resolveTerminalFilesystem(
     preset === "performance-fundamentals" ||
     preset === "cpu-monitoring" ||
     preset === "memory-and-swap" ||
-    preset === "disk-io-performance"
+    preset === "disk-io-performance" ||
+    preset === "process-performance"
   ) {
     return undefined;
   }
@@ -404,6 +414,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           cpuMonitoring={block.preset === "cpu-monitoring"}
           memoryAndSwap={block.preset === "memory-and-swap"}
           diskIoPerformance={block.preset === "disk-io-performance"}
+          processPerformance={block.preset === "process-performance"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -733,6 +744,27 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "disk-io-performance-quiz") {
         return <DiskIoPerformanceQuiz />;
+      }
+      if (block.id === "process-performance-dashboard") {
+        return <ProcessPerformanceDashboard />;
+      }
+      if (block.id === "process-performance-practice") {
+        return <ProcessPerformancePractice />;
+      }
+      if (block.id === "process-performance-tree") {
+        return <ProcessPerformanceTree />;
+      }
+      if (block.id === "process-performance-scheduling-lab") {
+        return <ProcessPerformanceSchedulingLab />;
+      }
+      if (block.id === "process-performance-assessment") {
+        return <ProcessPerformanceAssessment />;
+      }
+      if (block.id === "process-performance-knowledge-check") {
+        return <ProcessPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "process-performance-quiz") {
+        return <ProcessPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;

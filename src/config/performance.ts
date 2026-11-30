@@ -166,7 +166,7 @@ export const performanceLessons: readonly PerformanceLesson[] = [
       "Investigate process states and resource consumption for CPU- and memory-heavy workloads.",
     duration: "25–30 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/performance/process-performance",
     topics: [
       "Process states",

@@ -28,7 +28,6 @@ export const diskIoPerformanceLesson = {
     next: {
       label: "Process Performance Troubleshooting",
       href: "/learn/performance/process-performance",
-      unavailable: true,
     },
   },
   intro: [
@@ -431,7 +430,7 @@ export const diskIoPerformanceLesson = {
         {
           type: "callout",
           title: "Next up: Process Performance Troubleshooting",
-          text: "Process Performance Troubleshooting is the next Stage 05 lesson. It will connect the CPU, memory, and disk signals from these labs to individual process states. It is not published yet.",
+          text: "Continue in [**Process Performance Troubleshooting**](/learn/performance/process-performance) — process states, resource consumption, `ps`/`top`, nice/renice, and process-tree investigations.",
         },
       ],
     },
