@@ -45,6 +45,7 @@ import { memoryAndSwapLesson } from "@/content/lessons/performance/memory-and-sw
 import { diskIoPerformanceLesson } from "@/content/lessons/performance/disk-io-performance";
 import { processPerformanceLesson } from "@/content/lessons/performance/process-performance";
 import { systemLoadAndBottlenecksLesson } from "@/content/lessons/performance/system-load-and-bottlenecks";
+import { networkPerformanceLesson } from "@/content/lessons/performance/network-performance";
 import type { Lesson, LessonLevel } from "@/types/lesson";
 
 export const lessons = [
@@ -95,6 +96,7 @@ export const lessons = [
   diskIoPerformanceLesson,
   processPerformanceLesson,
   systemLoadAndBottlenecksLesson,
+  networkPerformanceLesson,
 ] as const satisfies readonly Lesson[];
 
 export type LessonSlug = (typeof lessons)[number]["slug"];

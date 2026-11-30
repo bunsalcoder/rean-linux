@@ -189,6 +189,14 @@ import {
   SystemLoadAndBottlenecksQuiz,
 } from "@/components/learn/system-load-and-bottlenecks-quiz";
 import { SystemLoadAndBottlenecksTimeline } from "@/components/learn/system-load-and-bottlenecks-timeline";
+import { NetworkPerformanceAssessment } from "@/components/learn/network-performance-assessment";
+import { NetworkPerformanceDashboard } from "@/components/learn/network-performance-dashboard";
+import { NetworkPerformancePractice } from "@/components/learn/network-performance-practice";
+import {
+  NetworkPerformanceKnowledgeCheck,
+  NetworkPerformanceQuiz,
+} from "@/components/learn/network-performance-quiz";
+import { NetworkPerformanceTimeline } from "@/components/learn/network-performance-timeline";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -253,7 +261,8 @@ function resolveTerminalFilesystem(
     preset === "memory-and-swap" ||
     preset === "disk-io-performance" ||
     preset === "process-performance" ||
-    preset === "system-load-and-bottlenecks"
+    preset === "system-load-and-bottlenecks" ||
+    preset === "network-performance"
   ) {
     return undefined;
   }
@@ -427,6 +436,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           systemLoadAndBottlenecks={
             block.preset === "system-load-and-bottlenecks"
           }
+          networkPerformance={block.preset === "network-performance"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -795,6 +805,24 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "system-load-and-bottlenecks-quiz") {
         return <SystemLoadAndBottlenecksQuiz />;
+      }
+      if (block.id === "network-performance-dashboard") {
+        return <NetworkPerformanceDashboard />;
+      }
+      if (block.id === "network-performance-practice") {
+        return <NetworkPerformancePractice />;
+      }
+      if (block.id === "network-performance-timeline") {
+        return <NetworkPerformanceTimeline />;
+      }
+      if (block.id === "network-performance-assessment") {
+        return <NetworkPerformanceAssessment />;
+      }
+      if (block.id === "network-performance-knowledge-check") {
+        return <NetworkPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "network-performance-quiz") {
+        return <NetworkPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
