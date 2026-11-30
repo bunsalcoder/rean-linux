@@ -164,6 +164,14 @@ import {
   MemoryAndSwapKnowledgeCheck,
   MemoryAndSwapQuiz,
 } from "@/components/learn/memory-and-swap-quiz";
+import { DiskIoPerformanceAssessment } from "@/components/learn/disk-io-performance-assessment";
+import { DiskIoPerformanceDashboard } from "@/components/learn/disk-io-performance-dashboard";
+import { DiskIoPerformancePractice } from "@/components/learn/disk-io-performance-practice";
+import { DiskIoPerformanceWorkloadLab } from "@/components/learn/disk-io-performance-workload-lab";
+import {
+  DiskIoPerformanceKnowledgeCheck,
+  DiskIoPerformanceQuiz,
+} from "@/components/learn/disk-io-performance-quiz";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -225,7 +233,8 @@ function resolveTerminalFilesystem(
     preset === "security-incident-response" ||
     preset === "performance-fundamentals" ||
     preset === "cpu-monitoring" ||
-    preset === "memory-and-swap"
+    preset === "memory-and-swap" ||
+    preset === "disk-io-performance"
   ) {
     return undefined;
   }
@@ -394,6 +403,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           performanceFundamentals={block.preset === "performance-fundamentals"}
           cpuMonitoring={block.preset === "cpu-monitoring"}
           memoryAndSwap={block.preset === "memory-and-swap"}
+          diskIoPerformance={block.preset === "disk-io-performance"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -705,6 +715,24 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "memory-and-swap-quiz") {
         return <MemoryAndSwapQuiz />;
+      }
+      if (block.id === "disk-io-performance-dashboard") {
+        return <DiskIoPerformanceDashboard />;
+      }
+      if (block.id === "disk-io-performance-practice") {
+        return <DiskIoPerformancePractice />;
+      }
+      if (block.id === "disk-io-performance-workload-lab") {
+        return <DiskIoPerformanceWorkloadLab />;
+      }
+      if (block.id === "disk-io-performance-assessment") {
+        return <DiskIoPerformanceAssessment />;
+      }
+      if (block.id === "disk-io-performance-knowledge-check") {
+        return <DiskIoPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "disk-io-performance-quiz") {
+        return <DiskIoPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
