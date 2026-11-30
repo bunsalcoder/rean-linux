@@ -29,19 +29,10 @@ export type NetPerfConditionId =
 export type MetricStatus = "normal" | "warning" | "critical";
 
 export type TopologyNodeId =
-  | "client"
-  | "router"
-  | "dns"
-  | "app-server"
-  | "db-server"
-  | "external";
+  "client" | "router" | "dns" | "app-server" | "db-server" | "external";
 
 export type TopologyLinkId =
-  | "client-router"
-  | "router-dns"
-  | "router-app"
-  | "app-db"
-  | "router-external";
+  "client-router" | "router-dns" | "router-app" | "app-db" | "router-external";
 
 export type InterfaceCounters = {
   name: string;
@@ -697,7 +688,9 @@ const BASE_LISTEN = [
   { proto: "udp", local: "127.0.0.53:53", state: "UNCONN" },
 ] as const;
 
-function baseIface(overrides: Partial<InterfaceCounters> = {}): InterfaceCounters {
+function baseIface(
+  overrides: Partial<InterfaceCounters> = {},
+): InterfaceCounters {
   return {
     name: "eth0",
     state: "UP",
@@ -1586,15 +1579,14 @@ function formatSsTan(state: SimulatedNetPerfState): string[] {
   return lines;
 }
 
-function formatPing(
-  state: SimulatedNetPerfState,
-  target: string,
-): string[] {
+function formatPing(state: SimulatedNetPerfState, target: string): string[] {
   const key = target.toLowerCase();
   const entry =
     state.pingTargets[key] ??
     state.pingTargets[target] ??
-    (key === "api.example.com" ? state.pingTargets["api.example.com"] : undefined);
+    (key === "api.example.com"
+      ? state.pingTargets["api.example.com"]
+      : undefined);
 
   if (!entry) {
     return [
@@ -1629,8 +1621,13 @@ function formatPing(
   return lines;
 }
 
-function formatTraceroute(state: SimulatedNetPerfState, target: string): string[] {
-  const lines = [`traceroute to ${target} (${target}), 30 hops max, 60 byte packets`];
+function formatTraceroute(
+  state: SimulatedNetPerfState,
+  target: string,
+): string[] {
+  const lines = [
+    `traceroute to ${target} (${target}), 30 hops max, 60 byte packets`,
+  ];
   for (const hop of state.tracerouteHops) {
     lines.push(
       ` ${hop.hop}  ${hop.host} (${hop.host})  ${hop.rttMs.toFixed(2)} ms  ${(hop.rttMs + 0.4).toFixed(2)} ms  ${(hop.rttMs + 0.8).toFixed(2)} ms`,
@@ -1645,7 +1642,10 @@ function formatTraceroute(state: SimulatedNetPerfState, target: string): string[
   return lines;
 }
 
-function formatTracepath(state: SimulatedNetPerfState, target: string): string[] {
+function formatTracepath(
+  state: SimulatedNetPerfState,
+  target: string,
+): string[] {
   const mtu = state.conditionId === "mtu-issue" ? 1400 : state.iface.mtu;
   return [
     ` 1?: [LOCALHOST]                      pmtu ${state.iface.mtu}`,
@@ -1908,7 +1908,12 @@ export function simulateNetPerfCommand(
         state: next,
       };
     }
-    if (flags === "-tan" || flags === "-ant" || flags === "-ta" || flags === "-tn") {
+    if (
+      flags === "-tan" ||
+      flags === "-ant" ||
+      flags === "-ta" ||
+      flags === "-tn"
+    ) {
       return {
         result: { kind: "output", lines: formatSsTan(next) },
         state: next,

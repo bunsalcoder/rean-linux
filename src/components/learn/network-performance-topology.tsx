@@ -50,7 +50,10 @@ export function NetworkPerformanceTopology({
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-3xl" style={{ height: 220 }}>
+      <div
+        className="relative mx-auto w-full max-w-3xl"
+        style={{ height: 220 }}
+      >
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 h-full w-full"
@@ -67,9 +70,7 @@ export function NetworkPerformanceTopology({
                 y1={from.y}
                 x2={to.x}
                 y2={to.y}
-                className={cn(
-                  hot ? "stroke-amber-500" : "stroke-border",
-                )}
+                className={cn(hot ? "stroke-amber-500" : "stroke-border")}
                 strokeWidth={hot ? 1.2 : 0.6}
                 strokeDasharray={hot ? "2 1.5" : undefined}
               />
@@ -89,9 +90,13 @@ export function NetworkPerformanceTopology({
                   ? "border-amber-500/70 bg-amber-500/15 text-amber-800 dark:text-amber-300"
                   : "border-border bg-muted/50 text-foreground",
               )}
-              style={{ left: `${pos.x}%`, top: `${pos.y}%`, minWidth: "4.5rem" }}
+              style={{
+                left: `${pos.x}%`,
+                top: `${pos.y}%`,
+                minWidth: "4.5rem",
+              }}
             >
-              <p className="text-[0.7rem] font-semibold leading-tight">
+              <p className="text-[0.7rem] leading-tight font-semibold">
                 {node.label}
               </p>
             </div>

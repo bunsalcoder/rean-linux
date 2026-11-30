@@ -220,7 +220,9 @@ export function NetworkPerformanceTimeline() {
       </div>
 
       <div className="border-border bg-muted/40 rounded-lg border p-4">
-        <p className="text-foreground text-sm font-semibold">{incident.label}</p>
+        <p className="text-foreground text-sm font-semibold">
+          {incident.label}
+        </p>
         <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
           {incident.description}
         </p>

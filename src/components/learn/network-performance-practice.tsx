@@ -119,15 +119,18 @@ const SCENARIOS: readonly PracticeScenario[] = [
       },
       {
         key: "B",
-        label: "DNS timeouts alone, because loss percentage is irrelevant to TCP.",
+        label:
+          "DNS timeouts alone, because loss percentage is irrelevant to TCP.",
       },
       {
         key: "C",
-        label: "CPU saturation — retransmits always mean the host is out of CPU.",
+        label:
+          "CPU saturation — retransmits always mean the host is out of CPU.",
       },
       {
         key: "D",
-        label: "MTU is 1500 so large packets cannot exist; ignore loss counters.",
+        label:
+          "MTU is 1500 so large packets cannot exist; ignore loss counters.",
       },
     ],
     correct: "A",
@@ -173,7 +176,8 @@ const SCENARIOS: readonly PracticeScenario[] = [
       },
       {
         key: "D",
-        label: "Ignore dig timings; only traceroute matters for connection setup.",
+        label:
+          "Ignore dig timings; only traceroute matters for connection setup.",
       },
     ],
     correct: "A",
@@ -211,15 +215,18 @@ const SCENARIOS: readonly PracticeScenario[] = [
       },
       {
         key: "B",
-        label: "The uplink is hard-down because TIME_WAIT means the network is offline.",
+        label:
+          "The uplink is hard-down because TIME_WAIT means the network is offline.",
       },
       {
         key: "C",
-        label: "DNS is broken; socket states never relate to application behavior.",
+        label:
+          "DNS is broken; socket states never relate to application behavior.",
       },
       {
         key: "D",
-        label: "Packet loss of 0.2% alone fully explains thousands of TIME_WAIT entries.",
+        label:
+          "Packet loss of 0.2% alone fully explains thousands of TIME_WAIT entries.",
       },
     ],
     correct: "A",
@@ -357,7 +364,9 @@ export function NetworkPerformancePractice() {
       </div>
 
       <div className="border-border bg-muted/40 space-y-3 rounded-lg border p-4">
-        <p className="text-foreground text-sm font-semibold">{scenario.title}</p>
+        <p className="text-foreground text-sm font-semibold">
+          {scenario.title}
+        </p>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {scenario.symptoms}
         </p>

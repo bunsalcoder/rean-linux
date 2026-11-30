@@ -120,9 +120,7 @@ export function NetworkPerformanceDashboard() {
           title="Interface"
           value={`${state.iface.name} ${state.iface.state}`}
           detail={`${state.iface.speedMbps} Mb/s ${state.iface.duplex} · MTU ${state.iface.mtu}`}
-          status={
-            state.iface.state === "UP" ? "normal" : "critical"
-          }
+          status={state.iface.state === "UP" ? "normal" : "critical"}
         />
         <MetricCard
           title="Throughput RX / TX"
@@ -172,7 +170,9 @@ export function NetworkPerformanceDashboard() {
         <MetricCard
           title="DNS Time"
           value={`${state.dnsMs} ms`}
-          detail={state.dnsOk ? `Resolver ${state.dnsServer}` : "Resolver failing"}
+          detail={
+            state.dnsOk ? `Resolver ${state.dnsServer}` : "Resolver failing"
+          }
           status={netPerfMetricStatus("dns", state)}
         />
         <MetricCard
@@ -195,9 +195,9 @@ export function NetworkPerformanceDashboard() {
       />
 
       <Callout title="Simulated data only">
-        All metrics, topology highlights, and command outputs above are fictional
-        in-memory data. This dashboard never reads host interfaces, never sends
-        packets, and never queries real DNS.
+        All metrics, topology highlights, and command outputs above are
+        fictional in-memory data. This dashboard never reads host interfaces,
+        never sends packets, and never queries real DNS.
       </Callout>
     </div>
   );

@@ -208,8 +208,7 @@ const FINAL_QUESTIONS: readonly QuizQuestion[] = [
     options: [
       {
         key: "A",
-        label:
-          "Jitter → uneven delay; loss → retransmissions and stalls",
+        label: "Jitter → uneven delay; loss → retransmissions and stalls",
       },
       {
         key: "B",
@@ -230,7 +229,8 @@ const FINAL_QUESTIONS: readonly QuizQuestion[] = [
   },
   {
     id: "q4",
-    prompt: "LISTEN, ESTABLISHED, TIME_WAIT, CLOSE_WAIT, SYN_SENT — useful how?",
+    prompt:
+      "LISTEN, ESTABLISHED, TIME_WAIT, CLOSE_WAIT, SYN_SENT — useful how?",
     options: [
       {
         key: "A",
@@ -256,7 +256,8 @@ const FINAL_QUESTIONS: readonly QuizQuestion[] = [
   },
   {
     id: "q5",
-    prompt: "Best first move when new connections are slow but IP ping is fine?",
+    prompt:
+      "Best first move when new connections are slow but IP ping is fine?",
     options: [
       {
         key: "A",

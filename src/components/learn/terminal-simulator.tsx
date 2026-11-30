@@ -1883,91 +1883,93 @@ export function TerminalSimulator({
                 : performanceFundamentals
                   ? formatPerformanceFundamentalsPrompt()
                   : securityIncidentResponse
-                  ? formatSecurityIncidentResponsePrompt()
-                  : securityMandatoryAccessControl
-                    ? formatMacPrompt(
-                        securityMandatoryAccessControlState?.currentUser,
-                      )
-                    : securityAuthenticationPam
-                      ? formatAuthPamPrompt(
-                          securityAuthenticationPamState?.currentUser,
+                    ? formatSecurityIncidentResponsePrompt()
+                    : securityMandatoryAccessControl
+                      ? formatMacPrompt(
+                          securityMandatoryAccessControlState?.currentUser,
                         )
-                      : securityAuditing
-                        ? formatSecurityAuditingPrompt()
-                        : securityUpdates
-                          ? formatSecurityUpdatesPrompt()
-                          : securityFirewallHardening
-                            ? formatFirewallHardeningPrompt()
-                            : securitySshHardening
-                              ? formatSshHardeningPrompt(
-                                  securitySshHardeningState?.currentUser,
-                                )
-                              : securityPrivilegeManagement
-                                ? formatPrivilegePrompt(
-                                    securityPrivilegeManagementState?.currentUser,
+                      : securityAuthenticationPam
+                        ? formatAuthPamPrompt(
+                            securityAuthenticationPamState?.currentUser,
+                          )
+                        : securityAuditing
+                          ? formatSecurityAuditingPrompt()
+                          : securityUpdates
+                            ? formatSecurityUpdatesPrompt()
+                            : securityFirewallHardening
+                              ? formatFirewallHardeningPrompt()
+                              : securitySshHardening
+                                ? formatSshHardeningPrompt(
+                                    securitySshHardeningState?.currentUser,
                                   )
-                                : securityPermissionsAcls
-                                  ? formatAclPrompt(
-                                      securityPermissionsAclsState?.cwd,
+                                : securityPrivilegeManagement
+                                  ? formatPrivilegePrompt(
+                                      securityPrivilegeManagementState?.currentUser,
                                     )
-                                  : securityAccessControl
-                                    ? formatAccessControlPrompt()
-                                    : securityFundamentals
-                                      ? formatSecurityFundamentalsPrompt()
-                                      : backupsAndRecovery
-                                        ? formatBackupPrompt(backupsState?.cwd)
-                                        : systemMonitoring
-                                          ? formatSystemMonitoringPrompt()
-                                          : scheduledTasks
-                                            ? formatScheduledTasksPrompt()
-                                            : firewallBasics
-                                              ? formatFirewallPrompt()
-                                              : sshRemoteAccess
-                                                ? formatSshPrompt(sshState)
-                                                : networkTroubleshooting
-                                                  ? formatNetworkTroubleshootPrompt()
-                                                  : networking
-                                                    ? formatNetworkingPrompt()
-                                                    : diskUsage
-                                                      ? formatDiskUsagePrompt()
-                                                      : journal
-                                                        ? formatLogsJournaldPrompt()
-                                                        : services
-                                                          ? formatSystemServicesPrompt()
-                                                          : bashScripting
-                                                            ? formatBashScriptingPrompt(
-                                                                bashScriptState,
-                                                              )
-                                                            : shellBasics
-                                                              ? formatShellBasicsPrompt(
-                                                                  shellState?.cwd,
+                                  : securityPermissionsAcls
+                                    ? formatAclPrompt(
+                                        securityPermissionsAclsState?.cwd,
+                                      )
+                                    : securityAccessControl
+                                      ? formatAccessControlPrompt()
+                                      : securityFundamentals
+                                        ? formatSecurityFundamentalsPrompt()
+                                        : backupsAndRecovery
+                                          ? formatBackupPrompt(
+                                              backupsState?.cwd,
+                                            )
+                                          : systemMonitoring
+                                            ? formatSystemMonitoringPrompt()
+                                            : scheduledTasks
+                                              ? formatScheduledTasksPrompt()
+                                              : firewallBasics
+                                                ? formatFirewallPrompt()
+                                                : sshRemoteAccess
+                                                  ? formatSshPrompt(sshState)
+                                                  : networkTroubleshooting
+                                                    ? formatNetworkTroubleshootPrompt()
+                                                    : networking
+                                                      ? formatNetworkingPrompt()
+                                                      : diskUsage
+                                                        ? formatDiskUsagePrompt()
+                                                        : journal
+                                                          ? formatLogsJournaldPrompt()
+                                                          : services
+                                                            ? formatSystemServicesPrompt()
+                                                            : bashScripting
+                                                              ? formatBashScriptingPrompt(
+                                                                  bashScriptState,
                                                                 )
-                                                              : textProcessing
-                                                                ? formatTextProcessingPrompt(
-                                                                    textState?.cwd,
+                                                              : shellBasics
+                                                                ? formatShellBasicsPrompt(
+                                                                    shellState?.cwd,
                                                                   )
-                                                                : searching
-                                                                  ? formatSearchingAndFindingPrompt(
-                                                                      searchState?.cwd,
+                                                                : textProcessing
+                                                                  ? formatTextProcessingPrompt(
+                                                                      textState?.cwd,
                                                                     )
-                                                                  : pipes
-                                                                    ? formatPipesAndRedirectionPrompt(
-                                                                        pipesState?.cwd,
+                                                                  : searching
+                                                                    ? formatSearchingAndFindingPrompt(
+                                                                        searchState?.cwd,
                                                                       )
-                                                                    : environment
-                                                                      ? formatEnvironmentVariablesPrompt()
-                                                                      : packages
-                                                                        ? formatPackageManagementPrompt()
-                                                                        : processes
-                                                                          ? formatProcessesPrompt()
-                                                                          : ownership
-                                                                            ? formatOwnershipSudoPrompt()
-                                                                            : permissions
-                                                                              ? formatFilePermissionsPrompt()
-                                                                              : formatTerminalPrompt(
-                                                                                  fsState?.cwd ??
-                                                                                    "/home/learner",
-                                                                                );
+                                                                    : pipes
+                                                                      ? formatPipesAndRedirectionPrompt(
+                                                                          pipesState?.cwd,
+                                                                        )
+                                                                      : environment
+                                                                        ? formatEnvironmentVariablesPrompt()
+                                                                        : packages
+                                                                          ? formatPackageManagementPrompt()
+                                                                          : processes
+                                                                            ? formatProcessesPrompt()
+                                                                            : ownership
+                                                                              ? formatOwnershipSudoPrompt()
+                                                                              : permissions
+                                                                                ? formatFilePermissionsPrompt()
+                                                                                : formatTerminalPrompt(
+                                                                                    fsState?.cwd ??
+                                                                                      "/home/learner",
+                                                                                  );
 
   useEffect(() => {
     onFsChangeRef.current = onFsChange;
@@ -2183,58 +2185,58 @@ export function TerminalSimulator({
                                         : securityFirewallHardening
                                           ? formatFirewallHardeningPrompt()
                                           : securitySshHardening
-                                          ? formatSshHardeningPrompt()
-                                          : securityPrivilegeManagement
-                                            ? formatPrivilegePrompt()
-                                            : securityPermissionsAcls
-                                              ? formatAclPrompt()
-                                              : securityAccessControl
-                                                ? formatAccessControlPrompt()
-                                                : securityFundamentals
-                                                  ? formatSecurityFundamentalsPrompt()
-                                                  : backupsAndRecovery
-                                                    ? formatBackupPrompt()
-                                                    : systemMonitoring
-                                                      ? formatSystemMonitoringPrompt()
-                                                      : scheduledTasks
-                                                        ? formatScheduledTasksPrompt()
-                                                        : firewallBasics
-                                                          ? formatFirewallPrompt()
-                                                          : sshRemoteAccess
-                                                            ? formatSshPrompt()
-                                                            : networkTroubleshooting
-                                                              ? formatNetworkTroubleshootPrompt()
-                                                              : networking
-                                                                ? formatNetworkingPrompt()
-                                                                : diskUsage
-                                                                  ? formatDiskUsagePrompt()
-                                                                  : journal
-                                                                    ? formatLogsJournaldPrompt()
-                                                                    : services
-                                                                      ? formatSystemServicesPrompt()
-                                                                      : bashScripting
-                                                                        ? formatBashScriptingPrompt()
-                                                                        : shellBasics
-                                                                          ? formatShellBasicsPrompt()
-                                                                          : textProcessing
-                                                                            ? formatTextProcessingPrompt()
-                                                                            : searching
-                                                                              ? formatSearchingAndFindingPrompt()
-                                                                              : pipes
-                                                                                ? formatPipesAndRedirectionPrompt()
-                                                                                : environment
-                                                                                  ? formatEnvironmentVariablesPrompt()
-                                                                                  : packages
-                                                                                    ? formatPackageManagementPrompt()
-                                                                                    : processes
-                                                                                      ? formatProcessesPrompt()
-                                                                                      : ownership
-                                                                                        ? formatOwnershipSudoPrompt()
-                                                                                        : permissions
-                                                                                          ? formatFilePermissionsPrompt()
-                                                                                          : formatTerminalPrompt(
-                                                                                              "/home/learner",
-                                                                                            )}
+                                            ? formatSshHardeningPrompt()
+                                            : securityPrivilegeManagement
+                                              ? formatPrivilegePrompt()
+                                              : securityPermissionsAcls
+                                                ? formatAclPrompt()
+                                                : securityAccessControl
+                                                  ? formatAccessControlPrompt()
+                                                  : securityFundamentals
+                                                    ? formatSecurityFundamentalsPrompt()
+                                                    : backupsAndRecovery
+                                                      ? formatBackupPrompt()
+                                                      : systemMonitoring
+                                                        ? formatSystemMonitoringPrompt()
+                                                        : scheduledTasks
+                                                          ? formatScheduledTasksPrompt()
+                                                          : firewallBasics
+                                                            ? formatFirewallPrompt()
+                                                            : sshRemoteAccess
+                                                              ? formatSshPrompt()
+                                                              : networkTroubleshooting
+                                                                ? formatNetworkTroubleshootPrompt()
+                                                                : networking
+                                                                  ? formatNetworkingPrompt()
+                                                                  : diskUsage
+                                                                    ? formatDiskUsagePrompt()
+                                                                    : journal
+                                                                      ? formatLogsJournaldPrompt()
+                                                                      : services
+                                                                        ? formatSystemServicesPrompt()
+                                                                        : bashScripting
+                                                                          ? formatBashScriptingPrompt()
+                                                                          : shellBasics
+                                                                            ? formatShellBasicsPrompt()
+                                                                            : textProcessing
+                                                                              ? formatTextProcessingPrompt()
+                                                                              : searching
+                                                                                ? formatSearchingAndFindingPrompt()
+                                                                                : pipes
+                                                                                  ? formatPipesAndRedirectionPrompt()
+                                                                                  : environment
+                                                                                    ? formatEnvironmentVariablesPrompt()
+                                                                                    : packages
+                                                                                      ? formatPackageManagementPrompt()
+                                                                                      : processes
+                                                                                        ? formatProcessesPrompt()
+                                                                                        : ownership
+                                                                                          ? formatOwnershipSudoPrompt()
+                                                                                          : permissions
+                                                                                            ? formatFilePermissionsPrompt()
+                                                                                            : formatTerminalPrompt(
+                                                                                                "/home/learner",
+                                                                                              )}
             </span>
             <span className="sr-only">Loading interactive terminal</span>
           </div>
@@ -2302,93 +2304,95 @@ export function TerminalSimulator({
                   : performanceFundamentals
                     ? formatPerformanceFundamentalsPrompt()
                     : securityIncidentResponse
-                    ? formatSecurityIncidentResponsePrompt()
-                    : securityMandatoryAccessControl
-                      ? formatMacPrompt(
-                          currentMandatoryAccessControl?.currentUser,
-                        )
-                      : securityAuthenticationPam
-                        ? formatAuthPamPrompt(
-                            currentAuthenticationPam?.currentUser,
+                      ? formatSecurityIncidentResponsePrompt()
+                      : securityMandatoryAccessControl
+                        ? formatMacPrompt(
+                            currentMandatoryAccessControl?.currentUser,
                           )
-                        : securityAuditing
-                          ? formatSecurityAuditingPrompt()
-                          : securityUpdates
-                            ? formatSecurityUpdatesPrompt()
-                            : securityFirewallHardening
-                              ? formatFirewallHardeningPrompt()
-                              : securitySshHardening
-                                ? formatSshHardeningPrompt(
-                                    currentSshHardening?.currentUser,
-                                  )
-                                : securityPrivilegeManagement
-                                  ? formatPrivilegePrompt(
-                                      currentPrivilegeManagement?.currentUser,
+                        : securityAuthenticationPam
+                          ? formatAuthPamPrompt(
+                              currentAuthenticationPam?.currentUser,
+                            )
+                          : securityAuditing
+                            ? formatSecurityAuditingPrompt()
+                            : securityUpdates
+                              ? formatSecurityUpdatesPrompt()
+                              : securityFirewallHardening
+                                ? formatFirewallHardeningPrompt()
+                                : securitySshHardening
+                                  ? formatSshHardeningPrompt(
+                                      currentSshHardening?.currentUser,
                                     )
-                                  : securityPermissionsAcls
-                                    ? formatAclPrompt(
-                                        currentPermissionsAcls?.cwd,
+                                  : securityPrivilegeManagement
+                                    ? formatPrivilegePrompt(
+                                        currentPrivilegeManagement?.currentUser,
                                       )
-                                    : securityAccessControl
-                                      ? formatAccessControlPrompt()
-                                      : securityFundamentals
-                                        ? formatSecurityFundamentalsPrompt()
-                                        : backupsAndRecovery
-                                          ? formatBackupPrompt(
-                                              currentBackups?.cwd,
-                                            )
-                                          : systemMonitoring
-                                            ? formatSystemMonitoringPrompt()
-                                            : scheduledTasks
-                                              ? formatScheduledTasksPrompt()
-                                              : firewallBasics
-                                                ? formatFirewallPrompt()
-                                                : sshRemoteAccess
-                                                  ? formatSshPrompt(currentSsh)
-                                                  : networkTroubleshooting
-                                                    ? formatNetworkTroubleshootPrompt()
-                                                    : networking
-                                                      ? formatNetworkingPrompt()
-                                                      : diskUsage
-                                                        ? formatDiskUsagePrompt()
-                                                        : journal
-                                                          ? formatLogsJournaldPrompt()
-                                                          : services
-                                                            ? formatSystemServicesPrompt()
-                                                            : bashScripting
-                                                              ? formatBashScriptingPrompt(
-                                                                  currentBashScript,
-                                                                )
-                                                              : shellBasics
-                                                                ? formatShellBasicsPrompt(
-                                                                    currentShell?.cwd,
+                                    : securityPermissionsAcls
+                                      ? formatAclPrompt(
+                                          currentPermissionsAcls?.cwd,
+                                        )
+                                      : securityAccessControl
+                                        ? formatAccessControlPrompt()
+                                        : securityFundamentals
+                                          ? formatSecurityFundamentalsPrompt()
+                                          : backupsAndRecovery
+                                            ? formatBackupPrompt(
+                                                currentBackups?.cwd,
+                                              )
+                                            : systemMonitoring
+                                              ? formatSystemMonitoringPrompt()
+                                              : scheduledTasks
+                                                ? formatScheduledTasksPrompt()
+                                                : firewallBasics
+                                                  ? formatFirewallPrompt()
+                                                  : sshRemoteAccess
+                                                    ? formatSshPrompt(
+                                                        currentSsh,
+                                                      )
+                                                    : networkTroubleshooting
+                                                      ? formatNetworkTroubleshootPrompt()
+                                                      : networking
+                                                        ? formatNetworkingPrompt()
+                                                        : diskUsage
+                                                          ? formatDiskUsagePrompt()
+                                                          : journal
+                                                            ? formatLogsJournaldPrompt()
+                                                            : services
+                                                              ? formatSystemServicesPrompt()
+                                                              : bashScripting
+                                                                ? formatBashScriptingPrompt(
+                                                                    currentBashScript,
                                                                   )
-                                                                : textProcessing
-                                                                  ? formatTextProcessingPrompt(
-                                                                      currentText?.cwd,
+                                                                : shellBasics
+                                                                  ? formatShellBasicsPrompt(
+                                                                      currentShell?.cwd,
                                                                     )
-                                                                  : searching
-                                                                    ? formatSearchingAndFindingPrompt(
-                                                                        currentSearch?.cwd,
+                                                                  : textProcessing
+                                                                    ? formatTextProcessingPrompt(
+                                                                        currentText?.cwd,
                                                                       )
-                                                                    : pipes
-                                                                      ? formatPipesAndRedirectionPrompt(
-                                                                          currentPipes?.cwd,
+                                                                    : searching
+                                                                      ? formatSearchingAndFindingPrompt(
+                                                                          currentSearch?.cwd,
                                                                         )
-                                                                      : environment
-                                                                        ? formatEnvironmentVariablesPrompt()
-                                                                        : packages
-                                                                          ? formatPackageManagementPrompt()
-                                                                          : processes
-                                                                            ? formatProcessesPrompt()
-                                                                            : ownership
-                                                                              ? formatOwnershipSudoPrompt()
-                                                                              : permissions
-                                                                                ? formatFilePermissionsPrompt()
-                                                                                : formatTerminalPrompt(
-                                                                                    currentFs?.cwd ??
-                                                                                      "/home/learner",
-                                                                                  );
+                                                                      : pipes
+                                                                        ? formatPipesAndRedirectionPrompt(
+                                                                            currentPipes?.cwd,
+                                                                          )
+                                                                        : environment
+                                                                          ? formatEnvironmentVariablesPrompt()
+                                                                          : packages
+                                                                            ? formatPackageManagementPrompt()
+                                                                            : processes
+                                                                              ? formatProcessesPrompt()
+                                                                              : ownership
+                                                                                ? formatOwnershipSudoPrompt()
+                                                                                : permissions
+                                                                                  ? formatFilePermissionsPrompt()
+                                                                                  : formatTerminalPrompt(
+                                                                                      currentFs?.cwd ??
+                                                                                        "/home/learner",
+                                                                                    );
 
     if (trimmed) {
       setCommandHistory((prev) =>
