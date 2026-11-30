@@ -79,7 +79,8 @@ export type LessonTerminalPreset =
   | "performance-fundamentals"
   | "cpu-monitoring"
   | "memory-and-swap"
-  | "disk-io-performance";
+  | "disk-io-performance"
+  | "process-performance";
 
 export type LessonBlock =
   | {
@@ -266,7 +267,14 @@ export type LessonBlock =
         | "disk-io-performance-workload-lab"
         | "disk-io-performance-assessment"
         | "disk-io-performance-knowledge-check"
-        | "disk-io-performance-quiz";
+        | "disk-io-performance-quiz"
+        | "process-performance-dashboard"
+        | "process-performance-practice"
+        | "process-performance-tree"
+        | "process-performance-scheduling-lab"
+        | "process-performance-assessment"
+        | "process-performance-knowledge-check"
+        | "process-performance-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.
