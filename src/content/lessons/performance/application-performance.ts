@@ -526,7 +526,7 @@ export const applicationPerformanceLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson, **Linux Performance Optimization**, is coming soon at `/learn/performance/performance-optimization`. It focuses on safe optimization strategies, service tuning, and measuring before-and-after results.",
+          text: "Continue in [**Linux Performance Optimization**](/learn/performance/optimization) — baselines, bottleneck-targeted tuning across CPU/memory/disk/network/services/apps, and before-and-after validation.",
         },
       ],
     },
@@ -538,8 +538,7 @@ export const applicationPerformanceLesson = {
     },
     next: {
       label: "Linux Performance Optimization",
-      href: "/learn/performance/performance-optimization",
-      unavailable: true,
+      href: "/learn/performance/optimization",
     },
   },
 } as const satisfies Lesson;

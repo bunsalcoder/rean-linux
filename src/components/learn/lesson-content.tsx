@@ -226,6 +226,15 @@ import {
   ApplicationPerformanceKnowledgeCheck,
   ApplicationPerformanceQuiz,
 } from "@/components/learn/application-performance-quiz";
+import { PerformanceOptimizationAssessment } from "@/components/learn/performance-optimization-assessment";
+import { PerformanceOptimizationComparison } from "@/components/learn/performance-optimization-comparison";
+import { PerformanceOptimizationDashboard } from "@/components/learn/performance-optimization-dashboard";
+import { PerformanceOptimizationLab } from "@/components/learn/performance-optimization-lab";
+import { PerformanceOptimizationPractice } from "@/components/learn/performance-optimization-practice";
+import {
+  PerformanceOptimizationKnowledgeCheck,
+  PerformanceOptimizationQuiz,
+} from "@/components/learn/performance-optimization-quiz";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -294,7 +303,8 @@ function resolveTerminalFilesystem(
     preset === "network-performance" ||
     preset === "logs-and-performance-diagnosis" ||
     preset === "boot-performance" ||
-    preset === "application-performance"
+    preset === "application-performance" ||
+    preset === "performance-optimization"
   ) {
     return undefined;
   }
@@ -474,6 +484,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           }
           bootPerformance={block.preset === "boot-performance"}
           applicationPerformance={block.preset === "application-performance"}
+          performanceOptimization={block.preset === "performance-optimization"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -929,6 +940,27 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "application-performance-quiz") {
         return <ApplicationPerformanceQuiz />;
+      }
+      if (block.id === "performance-optimization-dashboard") {
+        return <PerformanceOptimizationDashboard />;
+      }
+      if (block.id === "performance-optimization-lab") {
+        return <PerformanceOptimizationLab />;
+      }
+      if (block.id === "performance-optimization-practice") {
+        return <PerformanceOptimizationPractice />;
+      }
+      if (block.id === "performance-optimization-comparison") {
+        return <PerformanceOptimizationComparison />;
+      }
+      if (block.id === "performance-optimization-assessment") {
+        return <PerformanceOptimizationAssessment />;
+      }
+      if (block.id === "performance-optimization-knowledge-check") {
+        return <PerformanceOptimizationKnowledgeCheck />;
+      }
+      if (block.id === "performance-optimization-quiz") {
+        return <PerformanceOptimizationQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
