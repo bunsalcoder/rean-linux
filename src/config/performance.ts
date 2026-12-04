@@ -278,7 +278,7 @@ export const performanceLessons: readonly PerformanceLesson[] = [
       "Understand boot sequence fundamentals, startup services, and boot diagnostics.",
     duration: "25–30 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/performance/boot-performance",
     topics: [
       "Boot sequence",
@@ -286,11 +286,15 @@ export const performanceLessons: readonly PerformanceLesson[] = [
       "Dependencies",
       "systemd-analyze",
       "Boot diagnostics",
+      "Critical chain",
+      "Failed units",
     ],
     objectives: [
-      "Explain the major phases of a Linux boot sequence",
-      "Identify slow services and dependency chains at startup",
-      "Interpret simulated systemd-analyze and related boot diagnostics",
+      "Explain the major phases of a Linux boot sequence from firmware to target",
+      "Describe systemd targets, unit ordering, and Requires/Wants dependencies",
+      "Identify slow services, critical-chain delays, and failed startup units",
+      "Interpret simulated systemd-analyze, systemctl, journalctl -b, and dmesg output",
+      "Recommend safe startup improvements without disabling essential services",
     ],
   },
   {

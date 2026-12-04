@@ -207,6 +207,16 @@ import {
 } from "@/components/learn/logs-performance-quiz";
 import { LogsPerformanceReport } from "@/components/learn/logs-performance-report";
 import { LogsPerformanceTimeline } from "@/components/learn/logs-performance-timeline";
+import { BootPerformanceAssessment } from "@/components/learn/boot-performance-assessment";
+import { BootPerformanceDashboard } from "@/components/learn/boot-performance-dashboard";
+import { BootPerformanceOptimization } from "@/components/learn/boot-performance-optimization";
+import { BootPerformancePractice } from "@/components/learn/boot-performance-practice";
+import {
+  BootPerformanceKnowledgeCheck,
+  BootPerformanceQuiz,
+} from "@/components/learn/boot-performance-quiz";
+import { BootPerformanceSequence } from "@/components/learn/boot-performance-sequence";
+import { BootPerformanceServices } from "@/components/learn/boot-performance-services";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -273,7 +283,8 @@ function resolveTerminalFilesystem(
     preset === "process-performance" ||
     preset === "system-load-and-bottlenecks" ||
     preset === "network-performance" ||
-    preset === "logs-and-performance-diagnosis"
+    preset === "logs-and-performance-diagnosis" ||
+    preset === "boot-performance"
   ) {
     return undefined;
   }
@@ -451,6 +462,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           logsAndPerformanceDiagnosis={
             block.preset === "logs-and-performance-diagnosis"
           }
+          bootPerformance={block.preset === "boot-performance"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -861,6 +873,30 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "logs-and-performance-diagnosis-quiz") {
         return <LogsPerformanceQuiz />;
+      }
+      if (block.id === "boot-performance-dashboard") {
+        return <BootPerformanceDashboard />;
+      }
+      if (block.id === "boot-performance-sequence") {
+        return <BootPerformanceSequence />;
+      }
+      if (block.id === "boot-performance-services") {
+        return <BootPerformanceServices />;
+      }
+      if (block.id === "boot-performance-practice") {
+        return <BootPerformancePractice />;
+      }
+      if (block.id === "boot-performance-optimization") {
+        return <BootPerformanceOptimization />;
+      }
+      if (block.id === "boot-performance-assessment") {
+        return <BootPerformanceAssessment />;
+      }
+      if (block.id === "boot-performance-knowledge-check") {
+        return <BootPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "boot-performance-quiz") {
+        return <BootPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
