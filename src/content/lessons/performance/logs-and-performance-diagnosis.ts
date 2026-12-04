@@ -550,7 +550,7 @@ export const logsAndPerformanceDiagnosisLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson, **Boot Performance and Startup Troubleshooting**, is coming soon at `/learn/performance/boot-performance`. It focuses on boot timing, startup services, and startup diagnostics.",
+          text: "Continue in [**Boot Performance and Startup Troubleshooting**](/learn/performance/boot-performance) — boot timing, systemd startup, critical-chain analysis, and safe startup diagnostics.",
         },
       ],
     },
@@ -563,7 +563,6 @@ export const logsAndPerformanceDiagnosisLesson = {
     next: {
       label: "Boot Performance and Startup Troubleshooting",
       href: "/learn/performance/boot-performance",
-      unavailable: true,
     },
   },
 } as const satisfies Lesson;

@@ -83,7 +83,8 @@ export type LessonTerminalPreset =
   | "process-performance"
   | "system-load-and-bottlenecks"
   | "network-performance"
-  | "logs-and-performance-diagnosis";
+  | "logs-and-performance-diagnosis"
+  | "boot-performance";
 
 export type LessonBlock =
   | {
@@ -297,7 +298,15 @@ export type LessonBlock =
         | "logs-and-performance-diagnosis-report"
         | "logs-and-performance-diagnosis-assessment"
         | "logs-and-performance-diagnosis-knowledge-check"
-        | "logs-and-performance-diagnosis-quiz";
+        | "logs-and-performance-diagnosis-quiz"
+        | "boot-performance-dashboard"
+        | "boot-performance-sequence"
+        | "boot-performance-services"
+        | "boot-performance-practice"
+        | "boot-performance-optimization"
+        | "boot-performance-assessment"
+        | "boot-performance-knowledge-check"
+        | "boot-performance-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.
