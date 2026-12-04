@@ -11,7 +11,7 @@ export const PERFORMANCE_LESSON_SLUGS = [
   "logs-and-performance-diagnosis",
   "boot-performance",
   "application-performance",
-  "performance-optimization",
+  "optimization",
   "challenge",
 ] as const;
 
@@ -326,25 +326,26 @@ export const performanceLessons: readonly PerformanceLesson[] = [
   },
   {
     number: 11,
-    slug: "performance-optimization",
+    slug: "optimization",
     title: "Linux Performance Optimization",
     description:
       "Apply safe optimization strategies, tune services, and measure before-and-after results.",
     duration: "30–40 min",
     difficulty: "Advanced",
-    status: "coming-soon",
-    href: "/learn/performance/performance-optimization",
+    status: "available",
+    href: "/learn/performance/optimization",
     topics: [
       "Optimization strategies",
-      "Service tuning",
-      "Process tuning",
-      "Safe configuration",
+      "Baseline measurement",
+      "CPU memory disk network tuning",
+      "Service and application trade-offs",
       "Before and after measurement",
+      "Regression analysis",
     ],
     objectives: [
-      "Choose optimization strategies that match the diagnosed bottleneck",
-      "Apply safe, reversible configuration improvements in simulation",
-      "Measure performance before and after a change to verify impact",
+      "Establish a baseline and identify the dominant bottleneck before changing anything",
+      "Apply safe, reversible simulated optimizations across CPU, memory, disk, network, services, and apps",
+      "Compare before-and-after metrics, detect regressions, and decide whether to keep or revert",
     ],
   },
   {
