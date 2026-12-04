@@ -217,6 +217,15 @@ import {
 } from "@/components/learn/boot-performance-quiz";
 import { BootPerformanceSequence } from "@/components/learn/boot-performance-sequence";
 import { BootPerformanceServices } from "@/components/learn/boot-performance-services";
+import { ApplicationPerformanceAssessment } from "@/components/learn/application-performance-assessment";
+import { ApplicationPerformanceDashboard } from "@/components/learn/application-performance-dashboard";
+import { ApplicationPerformanceLifecycle } from "@/components/learn/application-performance-lifecycle";
+import { ApplicationPerformanceOptimization } from "@/components/learn/application-performance-optimization";
+import { ApplicationPerformancePractice } from "@/components/learn/application-performance-practice";
+import {
+  ApplicationPerformanceKnowledgeCheck,
+  ApplicationPerformanceQuiz,
+} from "@/components/learn/application-performance-quiz";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -284,7 +293,8 @@ function resolveTerminalFilesystem(
     preset === "system-load-and-bottlenecks" ||
     preset === "network-performance" ||
     preset === "logs-and-performance-diagnosis" ||
-    preset === "boot-performance"
+    preset === "boot-performance" ||
+    preset === "application-performance"
   ) {
     return undefined;
   }
@@ -463,6 +473,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
             block.preset === "logs-and-performance-diagnosis"
           }
           bootPerformance={block.preset === "boot-performance"}
+          applicationPerformance={block.preset === "application-performance"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -897,6 +908,27 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "boot-performance-quiz") {
         return <BootPerformanceQuiz />;
+      }
+      if (block.id === "application-performance-dashboard") {
+        return <ApplicationPerformanceDashboard />;
+      }
+      if (block.id === "application-performance-lifecycle") {
+        return <ApplicationPerformanceLifecycle />;
+      }
+      if (block.id === "application-performance-practice") {
+        return <ApplicationPerformancePractice />;
+      }
+      if (block.id === "application-performance-optimization") {
+        return <ApplicationPerformanceOptimization />;
+      }
+      if (block.id === "application-performance-assessment") {
+        return <ApplicationPerformanceAssessment />;
+      }
+      if (block.id === "application-performance-knowledge-check") {
+        return <ApplicationPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "application-performance-quiz") {
+        return <ApplicationPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
