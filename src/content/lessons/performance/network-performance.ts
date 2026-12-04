@@ -461,7 +461,7 @@ export const networkPerformanceLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson, **System Logs and Performance Diagnosis**, is coming soon at `/learn/performance/logs-and-performance-diagnosis`. It connects performance symptoms to journal and kernel evidence.",
+          text: "Continue in [**System Logs and Performance Diagnosis**](/learn/performance/logs-and-performance-diagnosis) — journal and kernel evidence, log correlation with metrics, and evidence-based incident timelines.",
         },
       ],
     },
@@ -474,7 +474,6 @@ export const networkPerformanceLesson = {
     next: {
       label: "System Logs and Performance Diagnosis",
       href: "/learn/performance/logs-and-performance-diagnosis",
-      unavailable: true,
     },
   },
 } as const satisfies Lesson;

@@ -197,6 +197,16 @@ import {
   NetworkPerformanceQuiz,
 } from "@/components/learn/network-performance-quiz";
 import { NetworkPerformanceTimeline } from "@/components/learn/network-performance-timeline";
+import { LogsPerformanceAssessment } from "@/components/learn/logs-performance-assessment";
+import { LogsPerformanceDashboard } from "@/components/learn/logs-performance-dashboard";
+import { LogsPerformanceExplorer } from "@/components/learn/logs-performance-explorer";
+import { LogsPerformancePractice } from "@/components/learn/logs-performance-practice";
+import {
+  LogsPerformanceKnowledgeCheck,
+  LogsPerformanceQuiz,
+} from "@/components/learn/logs-performance-quiz";
+import { LogsPerformanceReport } from "@/components/learn/logs-performance-report";
+import { LogsPerformanceTimeline } from "@/components/learn/logs-performance-timeline";
 import { TerminalSimulator } from "@/components/learn/terminal-simulator";
 import { UsersAndGroupsPractice } from "@/components/learn/users-and-groups-practice";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -262,7 +272,8 @@ function resolveTerminalFilesystem(
     preset === "disk-io-performance" ||
     preset === "process-performance" ||
     preset === "system-load-and-bottlenecks" ||
-    preset === "network-performance"
+    preset === "network-performance" ||
+    preset === "logs-and-performance-diagnosis"
   ) {
     return undefined;
   }
@@ -437,6 +448,9 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
             block.preset === "system-load-and-bottlenecks"
           }
           networkPerformance={block.preset === "network-performance"}
+          logsAndPerformanceDiagnosis={
+            block.preset === "logs-and-performance-diagnosis"
+          }
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -823,6 +837,30 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "network-performance-quiz") {
         return <NetworkPerformanceQuiz />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-dashboard") {
+        return <LogsPerformanceDashboard />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-explorer") {
+        return <LogsPerformanceExplorer />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-practice") {
+        return <LogsPerformancePractice />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-timeline") {
+        return <LogsPerformanceTimeline />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-report") {
+        return <LogsPerformanceReport />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-assessment") {
+        return <LogsPerformanceAssessment />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-knowledge-check") {
+        return <LogsPerformanceKnowledgeCheck />;
+      }
+      if (block.id === "logs-and-performance-diagnosis-quiz") {
+        return <LogsPerformanceQuiz />;
       }
       if (block.id === "linux-essentials-challenge-practice") {
         const category = block.challengeCategory;
