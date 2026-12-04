@@ -48,6 +48,7 @@ import { systemLoadAndBottlenecksLesson } from "@/content/lessons/performance/sy
 import { networkPerformanceLesson } from "@/content/lessons/performance/network-performance";
 import { logsAndPerformanceDiagnosisLesson } from "@/content/lessons/performance/logs-and-performance-diagnosis";
 import { bootPerformanceLesson } from "@/content/lessons/performance/boot-performance";
+import { applicationPerformanceLesson } from "@/content/lessons/performance/application-performance";
 import type { Lesson, LessonLevel } from "@/types/lesson";
 
 export const lessons = [
@@ -101,6 +102,7 @@ export const lessons = [
   networkPerformanceLesson,
   logsAndPerformanceDiagnosisLesson,
   bootPerformanceLesson,
+  applicationPerformanceLesson,
 ] as const satisfies readonly Lesson[];
 
 export type LessonSlug = (typeof lessons)[number]["slug"];

@@ -511,7 +511,7 @@ export const bootPerformanceLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson, **Application Performance Troubleshooting**, is coming soon at `/learn/performance/application-performance`. It focuses on slow applications, service bottlenecks, and dependency-related delays after the system is already up.",
+          text: "Continue in [**Application Performance Troubleshooting**](/learn/performance/application-performance) — slow applications, latency percentiles, database and cache pressure, dependency delays, and evidence-based optimization after the system is already up.",
         },
       ],
     },
@@ -524,7 +524,6 @@ export const bootPerformanceLesson = {
     next: {
       label: "Application Performance Troubleshooting",
       href: "/learn/performance/application-performance",
-      unavailable: true,
     },
   },
 } as const satisfies Lesson;
