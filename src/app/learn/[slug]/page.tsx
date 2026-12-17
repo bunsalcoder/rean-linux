@@ -17,6 +17,7 @@ const DEDICATED_LEARN_SLUGS = new Set([
   "administration",
   "security",
   "performance",
+  "automation",
 ]);
 
 const LEARN_PAGE_SLUGS = Array.from(

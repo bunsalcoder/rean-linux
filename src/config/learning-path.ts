@@ -16,7 +16,7 @@ export const LEARNING_LEVEL_SLUGS = [
   "administration",
   "security",
   "performance",
-  "devops",
+  "automation",
 ] as const;
 
 export type LearningLevelSlug = (typeof LEARNING_LEVEL_SLUGS)[number];
@@ -127,16 +127,23 @@ export const learningLevels: readonly LearningLevel[] = [
     lessonCount: 12,
   },
   {
-    slug: "devops",
+    slug: "automation",
     indicator: "06",
-    title: "Linux & DevOps",
-    label: "Coming soon",
+    title: "Linux Automation and DevOps Fundamentals",
+    label: "Up next",
     description:
-      "Apply your Linux knowledge to containers, infrastructure, automation, and DevOps.",
-    topics: ["Docker", "Kubernetes", "Nginx", "CI/CD", "Cloud"],
+      "Learn how to automate Linux administration tasks and understand the tools and workflows commonly used in DevOps environments — through practical exercises and safe frontend simulations.",
+    topics: [
+      "Bash automation",
+      "Ansible",
+      "Git workflows",
+      "CI/CD",
+      "Containers",
+    ],
     icon: Boxes,
-    status: "coming-soon",
+    status: "available",
     difficulty: "Advanced",
+    lessonCount: 12,
   },
 ];
 
