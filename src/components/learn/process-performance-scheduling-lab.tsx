@@ -109,8 +109,12 @@ export function ProcessPerformanceSchedulingLab() {
             {shares.map((share) => (
               <tr
                 key={share.pid}
+                role="button"
+                tabIndex={0}
+                aria-pressed={selectedPid === share.pid}
+                aria-label={`Select process ${share.command} PID ${share.pid}`}
                 className={cn(
-                  "border-border hover:bg-muted/30 cursor-pointer border-t",
+                  "border-border hover:bg-muted/30 focus-visible:ring-ring cursor-pointer border-t focus-visible:ring-2 focus-visible:outline-none",
                   selectedPid === share.pid && "bg-primary/5",
                 )}
                 onClick={() => {
@@ -118,6 +122,15 @@ export function ProcessPerformanceSchedulingLab() {
                     (p) => p.pid === share.pid,
                   );
                   if (process) selectProcess(process);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    const process = focusProcesses.find(
+                      (p) => p.pid === share.pid,
+                    );
+                    if (process) selectProcess(process);
+                  }
                 }}
               >
                 <td className="px-3 py-2 font-mono text-xs">

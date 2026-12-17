@@ -66,8 +66,8 @@ export default function PerformanceLearnPage() {
         <p className="text-muted-foreground mt-2 max-w-xl text-sm leading-relaxed sm:text-[0.9375rem]">
           Twelve lessons make up this stage — from performance fundamentals
           through the final Linux Performance and Troubleshooting Challenge.
-          Individual lessons will unlock as they are implemented; the curriculum
-          order below is the planned learning path.
+          Work through them in order; each builds on the metrics and workflows
+          introduced earlier.
         </p>
         <PerformanceLessonJourney />
       </section>

@@ -169,11 +169,13 @@ function StepOptions({
       {options.map((opt) => (
         <button
           key={opt.key}
+          type="button"
+          disabled={submitted}
           onClick={() => {
             if (!submitted) onSelect(opt.key);
           }}
           className={cn(
-            "w-full rounded-lg border p-3 text-left text-sm transition-colors",
+            "focus-visible:ring-ring w-full rounded-lg border p-3 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none",
             !submitted && "hover:bg-muted/60 cursor-pointer",
             !submitted && selected === opt.key && "border-primary bg-primary/5",
             !submitted && selected !== opt.key && "border-border",

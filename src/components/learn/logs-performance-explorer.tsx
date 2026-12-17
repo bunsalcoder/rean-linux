@@ -317,9 +317,19 @@ export function LogsPerformanceExplorer() {
               filtered.map((entry) => (
                 <tr
                   key={entry.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={selectedId === entry.id}
+                  aria-label={`View log entry at ${entry.time}: ${entry.message}`}
                   onClick={() => setSelectedId(entry.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSelectedId(entry.id);
+                    }
+                  }}
                   className={cn(
-                    "border-border cursor-pointer border-t transition-colors",
+                    "border-border focus-visible:ring-ring cursor-pointer border-t transition-colors focus-visible:ring-2 focus-visible:outline-none",
                     selectedId === entry.id
                       ? "bg-primary/5"
                       : "hover:bg-muted/40",
