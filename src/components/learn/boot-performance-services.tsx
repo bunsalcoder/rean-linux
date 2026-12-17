@@ -129,11 +129,21 @@ export function BootPerformanceServices() {
             {state.services.map((s) => (
               <tr
                 key={s.name}
+                role="button"
+                tabIndex={0}
+                aria-pressed={selected === s.name}
+                aria-label={`Inspect unit ${s.name}`}
                 className={cn(
-                  "border-border hover:bg-muted/30 cursor-pointer border-t",
+                  "border-border hover:bg-muted/30 focus-visible:ring-ring cursor-pointer border-t focus-visible:ring-2 focus-visible:outline-none",
                   selected === s.name && "bg-primary/5",
                 )}
                 onClick={() => setSelected(s.name)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelected(s.name);
+                  }
+                }}
               >
                 <td className="px-3 py-2 font-mono text-xs">{s.name}</td>
                 <td className="px-3 py-2 font-mono text-xs tabular-nums">

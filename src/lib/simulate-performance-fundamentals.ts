@@ -764,8 +764,10 @@ function diskIoState(): SimulatedPerformanceState {
     loadAvg: [5.4, 4.2, 3.1],
     memory: {
       ...healthyMemory(),
-      availableMiB: 4200,
       usedMiB: 2800,
+      // Keep total = used + free + buff/cache consistent with healthyMemory().
+      freeMiB: 2200,
+      availableMiB: 4200,
     },
     diskIo: {
       readKiBs: 12_400,
@@ -1208,8 +1210,13 @@ function formatIostatExtended(state: SimulatedPerformanceState): string[] {
 
   for (let i = 0; i < 3; i += 1) {
     const factor = 1 + i * 0.02;
+    const readIops = io.iops * 0.4 * factor;
+    const writeIops = io.iops * 0.6 * factor;
+    const awaitMs = io.awaitMs * factor;
+    // Approximate aqu-sz ≈ IOPS × average service time (seconds), matching the disk lesson.
+    const aquSz = (readIops + writeIops) * (awaitMs / 1000);
     lines.push(
-      `sda            ${padStart((io.iops * 0.4 * factor).toFixed(1), 6)} ${padStart((io.iops * 0.6 * factor).toFixed(1), 7)} ${padStart((io.readKiBs * factor).toFixed(1), 9)} ${padStart((io.writeKiBs * factor).toFixed(1), 9)}     0.20     1.40 ${padStart((io.awaitMs * factor).toFixed(1), 7)}    ${(io.utilPercent / 40).toFixed(2)} ${padStart(Math.min(100, io.utilPercent * factor).toFixed(1), 6)}`,
+      `sda            ${padStart(readIops.toFixed(1), 6)} ${padStart(writeIops.toFixed(1), 7)} ${padStart((io.readKiBs * factor).toFixed(1), 9)} ${padStart((io.writeKiBs * factor).toFixed(1), 9)}     0.20     1.40 ${padStart(awaitMs.toFixed(1), 7)}    ${aquSz.toFixed(2)} ${padStart(Math.min(100, io.utilPercent * factor).toFixed(1), 6)}`,
     );
   }
 

@@ -123,11 +123,14 @@ function MiniChart({
           return (
             <button
               key={s.t}
+              type="button"
               onClick={() => onSelectT(s.t)}
-              title={`T+${s.t}m: ${value}${meta.unit}`}
+              aria-label={`Select T+${s.t} minutes, ${meta.label} ${value}${meta.unit}, ${status}`}
+              aria-pressed={s.t === selectedT}
+              title={`T+${s.t}m: ${value}${meta.unit} (${status})`}
               style={{ height: `${height}%`, minHeight: "4px" }}
               className={cn(
-                "flex-1 rounded-t transition-opacity",
+                "focus-visible:ring-ring flex-1 rounded-t transition-opacity focus-visible:ring-2 focus-visible:outline-none",
                 s.t === selectedT &&
                   "ring-foreground/40 opacity-100 ring-1 ring-offset-1",
                 s.t !== selectedT && "opacity-70 hover:opacity-90",
@@ -257,9 +260,12 @@ export function SystemLoadAndBottlenecksTimeline() {
           {incident.samples.map((s) => (
             <button
               key={s.t}
+              type="button"
+              aria-label={`Jump to T+${s.t} minutes`}
+              aria-pressed={s.t === selectedT}
               onClick={() => setSelectedT(s.t)}
               className={cn(
-                "flex-1 rounded py-1.5 font-mono text-[0.6rem] transition-colors",
+                "focus-visible:ring-ring flex-1 rounded py-1.5 font-mono text-[0.6rem] transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 s.t === selectedT
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:bg-muted/80",
@@ -294,6 +300,9 @@ export function SystemLoadAndBottlenecksTimeline() {
                 {value}
                 {meta.unit}
               </p>
+              <p className="text-muted-foreground text-[0.65rem] capitalize">
+                {status}
+              </p>
             </div>
           );
         })}
@@ -317,13 +326,15 @@ export function SystemLoadAndBottlenecksTimeline() {
           {questionOptions.map((opt) => (
             <button
               key={opt.key}
+              type="button"
+              disabled={qs.submitted}
               onClick={() => {
                 if (!qs.submitted) {
                   updateQs(incident.id, { selected: opt.key });
                 }
               }}
               className={cn(
-                "w-full rounded-lg border p-3 text-left text-sm transition-colors",
+                "focus-visible:ring-ring w-full rounded-lg border p-3 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none",
                 !qs.submitted && "hover:bg-muted/60 cursor-pointer",
                 !qs.submitted &&
                   qs.selected === opt.key &&

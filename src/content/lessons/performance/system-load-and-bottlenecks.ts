@@ -52,12 +52,12 @@ export const systemLoadAndBottlenecksLesson = {
             {
               term: "Runnable task (R)",
               description:
-                "A task that is on a CPU running user or kernel code, or is in the run queue waiting for a free CPU. Runnable tasks directly consume CPU time.",
+                "A task that is on a CPU running user or kernel code, or is in the run queue waiting for a free CPU. Running tasks consume CPU time; queued runnable tasks wait for a core but still count toward load.",
             },
             {
               term: "Uninterruptible blocked task (D)",
               description:
-                "A task waiting on a kernel-managed event it cannot be interrupted from — typically disk I/O, network I/O, or certain memory operations. D-state tasks increment load average WITHOUT using CPU cycles.",
+                "A task waiting on a kernel-managed event it cannot be interrupted from — primarily block/disk I/O, and sometimes other uninterruptible kernel waits. Most network waits use interruptible sleep (S), not D. D-state tasks increment load average WITHOUT using CPU cycles.",
             },
             {
               term: "CPU count context",

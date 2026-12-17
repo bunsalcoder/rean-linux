@@ -598,7 +598,7 @@ function withTimings(
     kernelMs,
     initramfsMs,
     userspaceMs,
-    totalMs: sum(firmwareMs, bootloaderMs, kernelMs, userspaceMs),
+    totalMs: sum(firmwareMs, bootloaderMs, kernelMs, initramfsMs, userspaceMs),
     criticalChainMs,
   };
 }
@@ -1018,6 +1018,7 @@ function failedServiceState(): SimulatedBootState {
         base.timings.firmwareMs,
         base.timings.bootloaderMs,
         base.timings.kernelMs,
+        base.timings.initramfsMs,
         userspaceMs,
       ),
       criticalChainMs,
@@ -1095,6 +1096,7 @@ function dependencyDelayState(): SimulatedBootState {
         base.timings.firmwareMs,
         base.timings.bootloaderMs,
         base.timings.kernelMs,
+        base.timings.initramfsMs,
         userspaceMs,
       ),
       criticalChainMs,
@@ -1178,6 +1180,7 @@ function serviceTimeoutState(): SimulatedBootState {
         base.timings.firmwareMs,
         base.timings.bootloaderMs,
         base.timings.kernelMs,
+        base.timings.initramfsMs,
         userspaceMs,
       ),
       criticalChainMs,
@@ -1654,12 +1657,10 @@ export const OPTIMIZATION_ACTIONS: readonly {
 
 function formatAnalyzeTime(state: SimulatedBootState): string[] {
   const t = state.timings;
-  const kernelPlusInit =
-    t.kernelMs + Math.min(t.initramfsMs, Math.round(t.userspaceMs * 0.15));
   return [
-    `Startup finished in ${formatSeconds(t.firmwareMs)} (firmware) + ${formatSeconds(t.bootloaderMs)} (loader) + ${formatSeconds(t.kernelMs)} (kernel) + ${formatSeconds(t.userspaceMs)} (userspace) = ${formatSeconds(t.totalMs)}`,
+    `Startup finished in ${formatSeconds(t.firmwareMs)} (firmware) + ${formatSeconds(t.bootloaderMs)} (loader) + ${formatSeconds(t.kernelMs)} (kernel) + ${formatSeconds(t.initramfsMs)} (initrd) + ${formatSeconds(t.userspaceMs)} (userspace) = ${formatSeconds(t.totalMs)}`,
     `${state.target} reached after ${formatSeconds(t.userspaceMs)} in userspace.`,
-    `(Teaching note: initramfs ≈ ${formatSeconds(t.initramfsMs)}; early kernel+init path ≈ ${formatSeconds(kernelPlusInit)})`,
+    `(Teaching note: initrd/initramfs is shown separately so stage timings match the total.)`,
   ];
 }
 

@@ -313,11 +313,21 @@ export function ProcessPerformanceDashboard() {
             {filtered.map((process) => (
               <tr
                 key={process.pid}
+                role="button"
+                tabIndex={0}
+                aria-pressed={selectedPid === process.pid}
+                aria-label={`Select process ${process.command} PID ${process.pid}`}
                 className={cn(
-                  "border-border hover:bg-muted/30 cursor-pointer border-t",
+                  "border-border hover:bg-muted/30 focus-visible:ring-ring cursor-pointer border-t focus-visible:ring-2 focus-visible:outline-none",
                   selectedPid === process.pid && "bg-primary/5",
                 )}
                 onClick={() => setSelectedPid(process.pid)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedPid(process.pid);
+                  }
+                }}
               >
                 <td className="px-3 py-2 font-mono text-xs">{process.pid}</td>
                 <td className="px-3 py-2 font-mono text-xs">{process.ppid}</td>

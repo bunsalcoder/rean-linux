@@ -582,8 +582,8 @@ export const PERFORMANCE_CHALLENGE_CATEGORIES: readonly PerformanceChallengeCate
       sectionId: "challenge-12-integrated-incident",
       description:
         "Work three progressive incidents: resource pressure, application/network degradation, and a combined incident.",
-      reviewHref: "/learn/performance/optimization",
-      reviewLabel: "Linux Performance Optimization",
+      reviewHref: "/learn/performance/fundamentals",
+      reviewLabel: "Linux Performance Fundamentals",
       taskIds: ["inc-1", "inc-2", "inc-3"],
     },
   ];
@@ -1104,7 +1104,7 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     scenarioId: "network-latency",
     evidenceIds: [],
     requiresTerminal: true,
-    expectedCommands: ["ping 192.168.1.1", "ping", "ping -c 4 192.168.1.1"],
+    expectedCommands: ["ping 192.168.1.1", "ping -c 4 192.168.1.1"],
     hint: "The classic ICMP latency tool, given the gateway address.",
     explanation:
       "`ping 192.168.1.1` sends ICMP echoes to the gateway and reports min/avg/max RTT and packet loss — the first measurement of raw network path health.",
