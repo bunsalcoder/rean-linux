@@ -50,6 +50,12 @@ import {
   LinuxSecurityChallengeProvider,
   LinuxSecurityChallengeSummary,
 } from "@/components/learn/linux-security-challenge-practice";
+import {
+  LinuxPerformanceChallengeCategory,
+  LinuxPerformanceChallengeProgress,
+  LinuxPerformanceChallengeProvider,
+  LinuxPerformanceChallengeSummary,
+} from "@/components/learn/linux-performance-challenge-practice";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -245,6 +251,7 @@ import {
 import type { ChallengeCategoryId } from "@/lib/linux-essentials-challenge";
 import type { AdminIncidentId } from "@/lib/linux-administration-challenge";
 import type { SecurityChallengeCategoryId } from "@/lib/linux-security-challenge";
+import type { PerformanceChallengeCategoryId } from "@/lib/linux-performance-challenge";
 import type {
   Lesson,
   LessonBlock,
@@ -304,7 +311,8 @@ function resolveTerminalFilesystem(
     preset === "logs-and-performance-diagnosis" ||
     preset === "boot-performance" ||
     preset === "application-performance" ||
-    preset === "performance-optimization"
+    preset === "performance-optimization" ||
+    preset === "linux-performance-challenge"
   ) {
     return undefined;
   }
@@ -1013,6 +1021,23 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
         }
         return null;
       }
+      if (block.id === "linux-performance-challenge-practice") {
+        const panel = block.performanceChallengePanel;
+        if (panel === "progress") {
+          return <LinuxPerformanceChallengeProgress />;
+        }
+        if (panel === "summary") {
+          return <LinuxPerformanceChallengeSummary />;
+        }
+        if (panel) {
+          return (
+            <LinuxPerformanceChallengeCategory
+              categoryId={panel as PerformanceChallengeCategoryId}
+            />
+          );
+        }
+        return null;
+      }
       return <FilesystemPractice />;
     case "panel":
       return (
@@ -1114,6 +1139,14 @@ export function LessonContent({ lesson }: LessonContentProps) {
   if (lesson.slug === "challenge" && lesson.level === "security") {
     return (
       <LinuxSecurityChallengeProvider>{content}</LinuxSecurityChallengeProvider>
+    );
+  }
+
+  if (lesson.slug === "challenge" && lesson.level === "performance") {
+    return (
+      <LinuxPerformanceChallengeProvider>
+        {content}
+      </LinuxPerformanceChallengeProvider>
     );
   }
 

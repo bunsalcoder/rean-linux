@@ -86,7 +86,8 @@ export type LessonTerminalPreset =
   | "logs-and-performance-diagnosis"
   | "boot-performance"
   | "application-performance"
-  | "performance-optimization";
+  | "performance-optimization"
+  | "linux-performance-challenge";
 
 export type LessonBlock =
   | {
@@ -322,7 +323,8 @@ export type LessonBlock =
         | "performance-optimization-comparison"
         | "performance-optimization-assessment"
         | "performance-optimization-knowledge-check"
-        | "performance-optimization-quiz";
+        | "performance-optimization-quiz"
+        | "linux-performance-challenge-practice";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.
@@ -378,6 +380,25 @@ export type LessonBlock =
         | "mandatory-access-control"
         | "incident-response"
         | "final-assessment";
+      /**
+       * Which panel to render for the Linux Performance Challenge exercise.
+       * Required when `id` is `linux-performance-challenge-practice`.
+       */
+      performanceChallengePanel?:
+        | "progress"
+        | "summary"
+        | "fundamentals"
+        | "cpu-monitoring"
+        | "memory-and-swap"
+        | "disk-io"
+        | "process-performance"
+        | "system-load"
+        | "network-performance"
+        | "logs-diagnosis"
+        | "boot-performance"
+        | "application-performance"
+        | "optimization"
+        | "integrated-incident";
     }
   | {
       type: "panel";

@@ -356,7 +356,7 @@ export const performanceLessons: readonly PerformanceLesson[] = [
       "Run an integrated performance investigation: find bottlenecks, diagnose incidents, apply fixes, and verify results.",
     duration: "40–50 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/performance/challenge",
     topics: [
       "Integrated investigation",

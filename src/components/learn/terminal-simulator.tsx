@@ -344,6 +344,15 @@ import {
   type SimulatedOptState,
 } from "@/lib/simulate-performance-optimization";
 import {
+  createInitialPerfChallengeState,
+  DEFAULT_PERF_CHALLENGE_SUGGESTIONS,
+  formatPerfChallengePrompt,
+  isPerfChallengeScenarioId,
+  simulatePerfChallengeCommand,
+  type PerfChallengeScenarioId,
+  type SimulatedPerfChallengeState,
+} from "@/lib/simulate-performance-challenge";
+import {
   formatUsersIdentityPrompt,
   simulateUsersIdentityCommand,
 } from "@/lib/simulate-users-identity";
@@ -695,6 +704,7 @@ const DEFAULT_BOOT_SUGGESTIONS_LIST = DEFAULT_BOOT_SUGGESTIONS;
 const DEFAULT_APP_SUGGESTIONS_LIST = DEFAULT_APP_SUGGESTIONS;
 
 const DEFAULT_OPT_SUGGESTIONS_LIST = DEFAULT_OPT_SUGGESTIONS;
+const DEFAULT_PERF_CHALLENGE_SUGGESTIONS_LIST = DEFAULT_PERF_CHALLENGE_SUGGESTIONS;
 
 const DEFAULT_DISK_IO_SUGGESTIONS_LIST = DEFAULT_DISK_IO_SUGGESTIONS;
 
@@ -718,7 +728,7 @@ type TerminalSimulatorProps = {
   /**
    * Enable the in-memory filesystem command set (pwd/ls/cd/mkdir/...).
    * When omitted, the simpler Lesson 04 command set is used.
-   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, `systemLoadAndBottlenecks`, `networkPerformance`, `logsAndPerformanceDiagnosis`, `bootPerformance`, or `applicationPerformance`, or `performanceOptimization` is true.
+   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, `systemLoadAndBottlenecks`, `networkPerformance`, `logsAndPerformanceDiagnosis`, `bootPerformance`, or `applicationPerformance`, or `performanceOptimization`, or `performanceChallenge` is true.
    */
   filesystem?: boolean | SimulatedFsState;
   /**
@@ -964,6 +974,12 @@ type TerminalSimulatorProps = {
    * Frontend-only simulated metrics — never reads host resources or changes real configs.
    */
   performanceOptimization?: boolean | OptScenarioId;
+  /**
+   * Enable the Stage 05 performance challenge command set.
+   * Pass a scenario id, or `true` for the healthy baseline.
+   * Frontend-only simulated metrics — never reads host resources or runs real shells.
+   */
+  performanceChallenge?: boolean | PerfChallengeScenarioId;
   onFsChange?: (state: SimulatedFsState) => void;
   onPermissionsChange?: (state: SimulatedPermissionsState) => void;
   onOwnershipChange?: (state: SimulatedOwnershipState) => void;
@@ -1017,6 +1033,7 @@ type TerminalSimulatorProps = {
   onBootPerformanceChange?: (state: SimulatedBootState) => void;
   onApplicationPerformanceChange?: (state: SimulatedAppState) => void;
   onPerformanceOptimizationChange?: (state: SimulatedOptState) => void;
+  onPerformanceChallengeChange?: (state: SimulatedPerfChallengeState) => void;
   onCommand?: (command: string, state: SimulatedFsState) => void;
   /** Fires for every non-empty command in any simulator mode. */
   onCommandRun?: (command: string) => void;
@@ -1476,6 +1493,21 @@ function resolveInitialPerformanceOptimization(
   return createInitialOptState("healthy");
 }
 
+function resolveInitialPerformanceChallenge(
+  performanceChallenge: boolean | PerfChallengeScenarioId | undefined,
+): SimulatedPerfChallengeState | null {
+  if (!performanceChallenge) {
+    return null;
+  }
+  if (performanceChallenge === true) {
+    return createInitialPerfChallengeState("baseline");
+  }
+  if (isPerfChallengeScenarioId(performanceChallenge)) {
+    return createInitialPerfChallengeState(performanceChallenge);
+  }
+  return createInitialPerfChallengeState("baseline");
+}
+
 function TerminalShellFrame({
   title,
   className,
@@ -1560,6 +1592,7 @@ export function TerminalSimulator({
   bootPerformance = false,
   applicationPerformance = false,
   performanceOptimization = false,
+  performanceChallenge = false,
   onFsChange,
   onPermissionsChange,
   onOwnershipChange,
@@ -1603,6 +1636,7 @@ export function TerminalSimulator({
   onBootPerformanceChange,
   onApplicationPerformanceChange,
   onPerformanceOptimizationChange,
+  onPerformanceChallengeChange,
   onCommand,
   onCommandRun,
   suggestionsLabel = "Try a command",
@@ -1660,7 +1694,8 @@ export function TerminalSimulator({
     Boolean(logsAndPerformanceDiagnosis) ||
     Boolean(bootPerformance) ||
     Boolean(applicationPerformance) ||
-    Boolean(performanceOptimization);
+    Boolean(performanceOptimization) ||
+    Boolean(performanceChallenge);
 
   const [fsState, setFsState] = useState<SimulatedFsState | null>(() =>
     specializedMode ? null : resolveInitialFs(filesystem),
@@ -1835,6 +1870,10 @@ export function TerminalSimulator({
     useState<SimulatedOptState | null>(() =>
       resolveInitialPerformanceOptimization(performanceOptimization),
     );
+  const [performanceChallengeState, setPerformanceChallengeState] =
+    useState<SimulatedPerfChallengeState | null>(() =>
+      resolveInitialPerformanceChallenge(performanceChallenge),
+    );
   const fsRef = useRef(fsState);
   const permissionsRef = useRef(permissionsState);
   const ownershipRef = useRef(ownershipState);
@@ -1884,6 +1923,7 @@ export function TerminalSimulator({
   const bootPerformanceRef = useRef(bootPerformanceState);
   const applicationPerformanceRef = useRef(applicationPerformanceState);
   const performanceOptimizationRef = useRef(performanceOptimizationState);
+  const performanceChallengeRef = useRef(performanceChallengeState);
   const onFsChangeRef = useRef(onFsChange);
   const onPermissionsChangeRef = useRef(onPermissionsChange);
   const onOwnershipChangeRef = useRef(onOwnershipChange);
@@ -1953,6 +1993,9 @@ export function TerminalSimulator({
   const onPerformanceOptimizationChangeRef = useRef(
     onPerformanceOptimizationChange,
   );
+  const onPerformanceChallengeChangeRef = useRef(
+    onPerformanceChallengeChange,
+  );
   const onCommandRef = useRef(onCommand);
   const onCommandRunRef = useRef(onCommandRun);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -1965,6 +2008,8 @@ export function TerminalSimulator({
     suggestions ??
     (identity
       ? DEFAULT_IDENTITY_SUGGESTIONS
+      : performanceChallenge
+        ? DEFAULT_PERF_CHALLENGE_SUGGESTIONS_LIST
       : performanceOptimization
         ? DEFAULT_OPT_SUGGESTIONS_LIST
         : applicationPerformance
@@ -2054,6 +2099,8 @@ export function TerminalSimulator({
                                                                                             : DEFAULT_SUGGESTIONS);
   const prompt = identity
     ? formatUsersIdentityPrompt()
+    : performanceChallenge
+      ? formatPerfChallengePrompt()
     : performanceOptimization
       ? formatOptPrompt()
       : applicationPerformance
@@ -2350,6 +2397,10 @@ export function TerminalSimulator({
   }, [onPerformanceOptimizationChange]);
 
   useEffect(() => {
+    onPerformanceChallengeChangeRef.current = onPerformanceChallengeChange;
+  }, [onPerformanceChallengeChange]);
+
+  useEffect(() => {
     onCommandRef.current = onCommand;
   }, [onCommand]);
 
@@ -2372,6 +2423,8 @@ export function TerminalSimulator({
             <span className="text-prompt select-none" aria-hidden="true">
               {identity
                 ? formatUsersIdentityPrompt()
+                : performanceChallenge
+                  ? formatPerfChallengePrompt()
                 : performanceOptimization
                   ? formatOptPrompt()
                   : applicationPerformance
@@ -2514,8 +2567,11 @@ export function TerminalSimulator({
     const currentBootPerformance = bootPerformanceRef.current;
     const currentApplicationPerformance = applicationPerformanceRef.current;
     const currentPerformanceOptimization = performanceOptimizationRef.current;
+    const currentPerformanceChallenge = performanceChallengeRef.current;
     const currentPrompt = identity
       ? formatUsersIdentityPrompt()
+      : performanceChallenge
+        ? formatPerfChallengePrompt()
       : performanceOptimization
         ? formatOptPrompt()
         : applicationPerformance
@@ -2901,6 +2957,38 @@ export function TerminalSimulator({
       networkPerformanceRef.current = state;
       setNetworkPerformanceState(state);
       onNetworkPerformanceChangeRef.current?.(state);
+
+      if (result.kind === "clear") {
+        setHistory([]);
+        notifyCommandRun();
+        return;
+      }
+
+      if (result.kind === "empty") {
+        setHistory((prev) => [
+          ...prev,
+          { command: "", output: [], prompt: currentPrompt },
+        ]);
+        notifyCommandRun();
+        return;
+      }
+
+      setHistory((prev) => [
+        ...prev,
+        { command: raw, output: result.lines, prompt: currentPrompt },
+      ]);
+      notifyCommandRun();
+      return;
+    }
+
+    if (performanceChallenge && currentPerformanceChallenge) {
+      const { result, state } = simulatePerfChallengeCommand(
+        raw,
+        currentPerformanceChallenge,
+      );
+      performanceChallengeRef.current = state;
+      setPerformanceChallengeState(state);
+      onPerformanceChallengeChangeRef.current?.(state);
 
       if (result.kind === "clear") {
         setHistory([]);

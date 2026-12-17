@@ -615,7 +615,7 @@ export const performanceOptimizationLesson = {
         {
           type: "callout",
           title: "What comes next",
-          text: "The next lesson is the **Linux Performance and Troubleshooting Challenge** at `/learn/performance/challenge` — an integrated investigation that combines diagnosis, optimization, and verification (coming soon).",
+          text: "The next lesson is the **Linux Performance and Troubleshooting Challenge** at `/learn/performance/challenge` — an integrated investigation that combines diagnosis, optimization, and verification across the Stage 05 topics.",
         },
       ],
     },
@@ -628,7 +628,6 @@ export const performanceOptimizationLesson = {
     next: {
       label: "Linux Performance and Troubleshooting Challenge",
       href: "/learn/performance/challenge",
-      unavailable: true,
     },
   },
 } as const satisfies Lesson;
