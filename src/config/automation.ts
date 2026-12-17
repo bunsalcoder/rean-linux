@@ -59,7 +59,7 @@ export const automationLessons: readonly AutomationLesson[] = [
     duration: "25–30 min",
     difficulty: "Advanced",
     status: "available",
-    // href omitted until lesson content is implemented — Available badge only.
+    href: "/learn/automation/fundamentals",
     topics: [
       "Automation opportunities",
       "Manual vs automated",

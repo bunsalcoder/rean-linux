@@ -77,20 +77,20 @@ Advanced Ansible and deployment topics come only after the required fundamentals
 
 Registered metadata lives in `src/config/automation.ts`. Lesson pages open only when content is implemented and an `href` is linked for an `available` lesson.
 
-| #   | ID / slug                  | Title                                 | Route                                        | Status                                              |
-| --- | -------------------------- | ------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| 1   | `fundamentals`             | Automation Fundamentals               | `/learn/automation/fundamentals`             | Available (content not yet implemented; not linked) |
-| 2   | `advanced-bash-scripting`  | Advanced Bash Scripting               | `/learn/automation/advanced-bash-scripting`  | Coming soon                                         |
-| 3   | `bash-error-handling`      | Bash Error Handling and Reliability   | `/learn/automation/bash-error-handling`      | Coming soon                                         |
-| 4   | `task-scheduling`          | Task Scheduling and Automation        | `/learn/automation/task-scheduling`          | Coming soon                                         |
-| 5   | `configuration-management` | Configuration Management Fundamentals | `/learn/automation/configuration-management` | Coming soon                                         |
-| 6   | `ansible-fundamentals`     | Ansible Fundamentals                  | `/learn/automation/ansible-fundamentals`     | Coming soon                                         |
-| 7   | `ansible-playbooks`        | Ansible Playbooks and Roles           | `/learn/automation/ansible-playbooks`        | Coming soon                                         |
-| 8   | `git-workflows`            | Git for Linux and DevOps Workflows    | `/learn/automation/git-workflows`            | Coming soon                                         |
-| 9   | `cicd-fundamentals`        | CI/CD Fundamentals                    | `/learn/automation/cicd-fundamentals`        | Coming soon                                         |
-| 10  | `docker-automation`        | Docker and Container Automation       | `/learn/automation/docker-automation`        | Coming soon                                         |
-| 11  | `deployment-automation`    | Deployment Automation and Operations  | `/learn/automation/deployment-automation`    | Coming soon                                         |
-| 12  | `challenge`                | Linux Automation and DevOps Challenge | `/learn/automation/challenge`                | Coming soon                                         |
+| #   | ID / slug                  | Title                                 | Route                                        | Status      |
+| --- | -------------------------- | ------------------------------------- | -------------------------------------------- | ----------- |
+| 1   | `fundamentals`             | Automation Fundamentals               | `/learn/automation/fundamentals`             | Available   |
+| 2   | `advanced-bash-scripting`  | Advanced Bash Scripting               | `/learn/automation/advanced-bash-scripting`  | Coming soon |
+| 3   | `bash-error-handling`      | Bash Error Handling and Reliability   | `/learn/automation/bash-error-handling`      | Coming soon |
+| 4   | `task-scheduling`          | Task Scheduling and Automation        | `/learn/automation/task-scheduling`          | Coming soon |
+| 5   | `configuration-management` | Configuration Management Fundamentals | `/learn/automation/configuration-management` | Coming soon |
+| 6   | `ansible-fundamentals`     | Ansible Fundamentals                  | `/learn/automation/ansible-fundamentals`     | Coming soon |
+| 7   | `ansible-playbooks`        | Ansible Playbooks and Roles           | `/learn/automation/ansible-playbooks`        | Coming soon |
+| 8   | `git-workflows`            | Git for Linux and DevOps Workflows    | `/learn/automation/git-workflows`            | Coming soon |
+| 9   | `cicd-fundamentals`        | CI/CD Fundamentals                    | `/learn/automation/cicd-fundamentals`        | Coming soon |
+| 10  | `docker-automation`        | Docker and Container Automation       | `/learn/automation/docker-automation`        | Coming soon |
+| 11  | `deployment-automation`    | Deployment Automation and Operations  | `/learn/automation/deployment-automation`    | Coming soon |
+| 12  | `challenge`                | Linux Automation and DevOps Challenge | `/learn/automation/challenge`                | Coming soon |
 
 ---
 
