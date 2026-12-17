@@ -56,6 +56,10 @@ import {
   LinuxPerformanceChallengeProvider,
   LinuxPerformanceChallengeSummary,
 } from "@/components/learn/linux-performance-challenge-practice";
+import { AutomationFundamentalsDecisionLab } from "@/components/learn/automation-fundamentals-decision-lab";
+import { AutomationFundamentalsIdempotencyLab } from "@/components/learn/automation-fundamentals-idempotency-lab";
+import { AutomationFundamentalsWorkflow } from "@/components/learn/automation-fundamentals-workflow";
+import { AutomationFundamentalsQuiz } from "@/components/learn/automation-fundamentals-quiz";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -312,7 +316,8 @@ function resolveTerminalFilesystem(
     preset === "boot-performance" ||
     preset === "application-performance" ||
     preset === "performance-optimization" ||
-    preset === "linux-performance-challenge"
+    preset === "linux-performance-challenge" ||
+    preset === "automation-fundamentals"
   ) {
     return undefined;
   }
@@ -493,6 +498,8 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           bootPerformance={block.preset === "boot-performance"}
           applicationPerformance={block.preset === "application-performance"}
           performanceOptimization={block.preset === "performance-optimization"}
+          performanceChallenge={block.preset === "linux-performance-challenge"}
+          automationFundamentals={block.preset === "automation-fundamentals"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -1037,6 +1044,18 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           );
         }
         return null;
+      }
+      if (block.id === "automation-fundamentals-decision-lab") {
+        return <AutomationFundamentalsDecisionLab />;
+      }
+      if (block.id === "automation-fundamentals-idempotency-lab") {
+        return <AutomationFundamentalsIdempotencyLab />;
+      }
+      if (block.id === "automation-fundamentals-workflow") {
+        return <AutomationFundamentalsWorkflow />;
+      }
+      if (block.id === "automation-fundamentals-quiz") {
+        return <AutomationFundamentalsQuiz />;
       }
       return <FilesystemPractice />;
     case "panel":

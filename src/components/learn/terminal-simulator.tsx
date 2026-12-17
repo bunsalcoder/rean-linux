@@ -353,6 +353,13 @@ import {
   type SimulatedPerfChallengeState,
 } from "@/lib/simulate-performance-challenge";
 import {
+  AUTOMATION_FUNDAMENTALS_SUGGESTIONS,
+  createInitialAutomationFundamentalsState,
+  formatAutomationFundamentalsPrompt,
+  simulateAutomationFundamentalsCommand,
+  type SimulatedAutomationFundamentalsState,
+} from "@/lib/simulate-automation-fundamentals";
+import {
   formatUsersIdentityPrompt,
   simulateUsersIdentityCommand,
 } from "@/lib/simulate-users-identity";
@@ -704,6 +711,8 @@ const DEFAULT_BOOT_SUGGESTIONS_LIST = DEFAULT_BOOT_SUGGESTIONS;
 const DEFAULT_APP_SUGGESTIONS_LIST = DEFAULT_APP_SUGGESTIONS;
 
 const DEFAULT_OPT_SUGGESTIONS_LIST = DEFAULT_OPT_SUGGESTIONS;
+const DEFAULT_AUTOMATION_FUNDAMENTALS_SUGGESTIONS_LIST =
+  AUTOMATION_FUNDAMENTALS_SUGGESTIONS;
 const DEFAULT_PERF_CHALLENGE_SUGGESTIONS_LIST =
   DEFAULT_PERF_CHALLENGE_SUGGESTIONS;
 
@@ -729,7 +738,7 @@ type TerminalSimulatorProps = {
   /**
    * Enable the in-memory filesystem command set (pwd/ls/cd/mkdir/...).
    * When omitted, the simpler Lesson 04 command set is used.
-   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, `systemLoadAndBottlenecks`, `networkPerformance`, `logsAndPerformanceDiagnosis`, `bootPerformance`, or `applicationPerformance`, or `performanceOptimization`, or `performanceChallenge` is true.
+   * Ignored when `identity`, `permissions`, `ownership`, `processes`, `packages`, `environment`, `pipes`, `searching`, `textProcessing`, `shellBasics`, `bashScripting`, `services`, `journal`, `diskUsage`, `networking`, `networkTroubleshooting`, `sshRemoteAccess`, `firewallBasics`, `scheduledTasks`, `systemMonitoring`, `backupsAndRecovery`, `securityFundamentals`, `securityAccessControl`, `securityPermissionsAcls`, `securityPrivilegeManagement`, `securitySshHardening`, `securityFirewallHardening`, `securityUpdates`, `securityAuditing`, `securityAuthenticationPam`, `securityMandatoryAccessControl`, `securityIncidentResponse`, `performanceFundamentals`, `cpuMonitoring`, `memoryAndSwap`, `diskIoPerformance`, `processPerformance`, `systemLoadAndBottlenecks`, `networkPerformance`, `logsAndPerformanceDiagnosis`, `bootPerformance`, or `applicationPerformance`, or `performanceOptimization`, or `automationFundamentals`, or `performanceChallenge` is true.
    */
   filesystem?: boolean | SimulatedFsState;
   /**
@@ -975,6 +984,11 @@ type TerminalSimulatorProps = {
    * Frontend-only simulated metrics — never reads host resources or changes real configs.
    */
   performanceOptimization?: boolean | OptScenarioId;
+  /**
+   * Enable the automation fundamentals command set (Stage 06).
+   * Frontend-only simulation — never runs cron, systemd, Git, or real tooling on the host.
+   */
+  automationFundamentals?: boolean;
   /**
    * Enable the Stage 05 performance challenge command set.
    * Pass a scenario id, or `true` for the healthy baseline.
@@ -1594,6 +1608,7 @@ export function TerminalSimulator({
   applicationPerformance = false,
   performanceOptimization = false,
   performanceChallenge = false,
+  automationFundamentals = false,
   onFsChange,
   onPermissionsChange,
   onOwnershipChange,
@@ -1696,6 +1711,7 @@ export function TerminalSimulator({
     Boolean(bootPerformance) ||
     Boolean(applicationPerformance) ||
     Boolean(performanceOptimization) ||
+    Boolean(automationFundamentals) ||
     Boolean(performanceChallenge);
 
   const [fsState, setFsState] = useState<SimulatedFsState | null>(() =>
@@ -1871,6 +1887,12 @@ export function TerminalSimulator({
     useState<SimulatedOptState | null>(() =>
       resolveInitialPerformanceOptimization(performanceOptimization),
     );
+  const [automationFundamentalsState, setAutomationFundamentalsState] =
+    useState<SimulatedAutomationFundamentalsState | null>(() =>
+      automationFundamentals
+        ? createInitialAutomationFundamentalsState()
+        : null,
+    );
   const [performanceChallengeState, setPerformanceChallengeState] =
     useState<SimulatedPerfChallengeState | null>(() =>
       resolveInitialPerformanceChallenge(performanceChallenge),
@@ -1924,6 +1946,7 @@ export function TerminalSimulator({
   const bootPerformanceRef = useRef(bootPerformanceState);
   const applicationPerformanceRef = useRef(applicationPerformanceState);
   const performanceOptimizationRef = useRef(performanceOptimizationState);
+  const automationFundamentalsRef = useRef(automationFundamentalsState);
   const performanceChallengeRef = useRef(performanceChallengeState);
   const onFsChangeRef = useRef(onFsChange);
   const onPermissionsChangeRef = useRef(onPermissionsChange);
@@ -2007,211 +2030,215 @@ export function TerminalSimulator({
     suggestions ??
     (identity
       ? DEFAULT_IDENTITY_SUGGESTIONS
-      : performanceChallenge
-        ? DEFAULT_PERF_CHALLENGE_SUGGESTIONS_LIST
-        : performanceOptimization
-          ? DEFAULT_OPT_SUGGESTIONS_LIST
-          : applicationPerformance
-            ? DEFAULT_APP_SUGGESTIONS_LIST
-            : bootPerformance
-              ? DEFAULT_BOOT_SUGGESTIONS_LIST
-              : logsAndPerformanceDiagnosis
-                ? DEFAULT_LOGPERF_SUGGESTIONS_LIST
-                : networkPerformance
-                  ? DEFAULT_NETPERF_SUGGESTIONS_LIST
-                  : systemLoadAndBottlenecks
-                    ? DEFAULT_SYSTEM_LOAD_SUGGESTIONS_LIST
-                    : processPerformance
-                      ? DEFAULT_PROCESS_PERFORMANCE_SUGGESTIONS_LIST
-                      : diskIoPerformance
-                        ? DEFAULT_DISK_IO_SUGGESTIONS_LIST
-                        : memoryAndSwap
-                          ? DEFAULT_MEMORY_AND_SWAP_SUGGESTIONS_LIST
-                          : cpuMonitoring
-                            ? DEFAULT_CPU_MONITORING_SUGGESTIONS_LIST
-                            : performanceFundamentals
-                              ? DEFAULT_PERFORMANCE_FUNDAMENTALS_SUGGESTIONS_LIST
-                              : securityIncidentResponse
-                                ? DEFAULT_SECURITY_INCIDENT_RESPONSE_SUGGESTIONS_LIST
-                                : securityMandatoryAccessControl
-                                  ? DEFAULT_SECURITY_MAC_SUGGESTIONS_LIST
-                                  : securityAuthenticationPam
-                                    ? DEFAULT_SECURITY_AUTH_PAM_SUGGESTIONS_LIST
-                                    : securityAuditing
-                                      ? DEFAULT_SECURITY_AUDITING_SUGGESTIONS_LIST
-                                      : securityUpdates
-                                        ? DEFAULT_SECURITY_UPDATES_SUGGESTIONS
-                                        : securityFirewallHardening
-                                          ? DEFAULT_SECURITY_FIREWALL_HARDENING_SUGGESTIONS
-                                          : securitySshHardening
-                                            ? DEFAULT_SECURITY_SSH_HARDENING_SUGGESTIONS
-                                            : securityPrivilegeManagement
-                                              ? DEFAULT_SECURITY_PRIVILEGE_MANAGEMENT_SUGGESTIONS
-                                              : securityPermissionsAcls
-                                                ? DEFAULT_SECURITY_PERMISSIONS_ACLS_SUGGESTIONS
-                                                : securityAccessControl
-                                                  ? DEFAULT_SECURITY_ACCESS_CONTROL_SUGGESTIONS
-                                                  : securityFundamentals
-                                                    ? DEFAULT_SECURITY_FUNDAMENTALS_SUGGESTIONS
-                                                    : backupsAndRecovery
-                                                      ? DEFAULT_BACKUPS_SUGGESTIONS
-                                                      : systemMonitoring
-                                                        ? DEFAULT_SYSTEM_MONITORING_SUGGESTIONS
-                                                        : scheduledTasks
-                                                          ? DEFAULT_SCHEDULED_TASKS_SUGGESTIONS
-                                                          : firewallBasics
-                                                            ? DEFAULT_FIREWALL_SUGGESTIONS
-                                                            : sshRemoteAccess
-                                                              ? DEFAULT_SSH_SUGGESTIONS
-                                                              : networkTroubleshooting
-                                                                ? DEFAULT_NETWORK_TROUBLESHOOTING_SUGGESTIONS
-                                                                : networking
-                                                                  ? DEFAULT_NETWORKING_SUGGESTIONS
-                                                                  : diskUsage
-                                                                    ? DEFAULT_DISK_USAGE_SUGGESTIONS
-                                                                    : journal
-                                                                      ? DEFAULT_JOURNAL_SUGGESTIONS
-                                                                      : services
-                                                                        ? DEFAULT_SERVICES_SUGGESTIONS
-                                                                        : bashScripting
-                                                                          ? DEFAULT_BASH_SCRIPTING_SUGGESTIONS
-                                                                          : shellBasics
-                                                                            ? DEFAULT_SHELL_BASICS_SUGGESTIONS
-                                                                            : textProcessing
-                                                                              ? DEFAULT_TEXT_PROCESSING_SUGGESTIONS
-                                                                              : searching
-                                                                                ? DEFAULT_SEARCH_SUGGESTIONS
-                                                                                : pipes
-                                                                                  ? DEFAULT_PIPES_SUGGESTIONS
-                                                                                  : environment
-                                                                                    ? DEFAULT_ENV_SUGGESTIONS
-                                                                                    : packages
-                                                                                      ? DEFAULT_PACKAGES_SUGGESTIONS
-                                                                                      : processes
-                                                                                        ? DEFAULT_PROCESSES_SUGGESTIONS
-                                                                                        : ownership
-                                                                                          ? DEFAULT_OWNERSHIP_SUGGESTIONS
-                                                                                          : permissions
-                                                                                            ? DEFAULT_PERMISSIONS_SUGGESTIONS
-                                                                                            : useFilesystem
-                                                                                              ? DEFAULT_FS_SUGGESTIONS
-                                                                                              : DEFAULT_SUGGESTIONS);
+      : automationFundamentals
+        ? DEFAULT_AUTOMATION_FUNDAMENTALS_SUGGESTIONS_LIST
+        : performanceChallenge
+          ? DEFAULT_PERF_CHALLENGE_SUGGESTIONS_LIST
+          : performanceOptimization
+            ? DEFAULT_OPT_SUGGESTIONS_LIST
+            : applicationPerformance
+              ? DEFAULT_APP_SUGGESTIONS_LIST
+              : bootPerformance
+                ? DEFAULT_BOOT_SUGGESTIONS_LIST
+                : logsAndPerformanceDiagnosis
+                  ? DEFAULT_LOGPERF_SUGGESTIONS_LIST
+                  : networkPerformance
+                    ? DEFAULT_NETPERF_SUGGESTIONS_LIST
+                    : systemLoadAndBottlenecks
+                      ? DEFAULT_SYSTEM_LOAD_SUGGESTIONS_LIST
+                      : processPerformance
+                        ? DEFAULT_PROCESS_PERFORMANCE_SUGGESTIONS_LIST
+                        : diskIoPerformance
+                          ? DEFAULT_DISK_IO_SUGGESTIONS_LIST
+                          : memoryAndSwap
+                            ? DEFAULT_MEMORY_AND_SWAP_SUGGESTIONS_LIST
+                            : cpuMonitoring
+                              ? DEFAULT_CPU_MONITORING_SUGGESTIONS_LIST
+                              : performanceFundamentals
+                                ? DEFAULT_PERFORMANCE_FUNDAMENTALS_SUGGESTIONS_LIST
+                                : securityIncidentResponse
+                                  ? DEFAULT_SECURITY_INCIDENT_RESPONSE_SUGGESTIONS_LIST
+                                  : securityMandatoryAccessControl
+                                    ? DEFAULT_SECURITY_MAC_SUGGESTIONS_LIST
+                                    : securityAuthenticationPam
+                                      ? DEFAULT_SECURITY_AUTH_PAM_SUGGESTIONS_LIST
+                                      : securityAuditing
+                                        ? DEFAULT_SECURITY_AUDITING_SUGGESTIONS_LIST
+                                        : securityUpdates
+                                          ? DEFAULT_SECURITY_UPDATES_SUGGESTIONS
+                                          : securityFirewallHardening
+                                            ? DEFAULT_SECURITY_FIREWALL_HARDENING_SUGGESTIONS
+                                            : securitySshHardening
+                                              ? DEFAULT_SECURITY_SSH_HARDENING_SUGGESTIONS
+                                              : securityPrivilegeManagement
+                                                ? DEFAULT_SECURITY_PRIVILEGE_MANAGEMENT_SUGGESTIONS
+                                                : securityPermissionsAcls
+                                                  ? DEFAULT_SECURITY_PERMISSIONS_ACLS_SUGGESTIONS
+                                                  : securityAccessControl
+                                                    ? DEFAULT_SECURITY_ACCESS_CONTROL_SUGGESTIONS
+                                                    : securityFundamentals
+                                                      ? DEFAULT_SECURITY_FUNDAMENTALS_SUGGESTIONS
+                                                      : backupsAndRecovery
+                                                        ? DEFAULT_BACKUPS_SUGGESTIONS
+                                                        : systemMonitoring
+                                                          ? DEFAULT_SYSTEM_MONITORING_SUGGESTIONS
+                                                          : scheduledTasks
+                                                            ? DEFAULT_SCHEDULED_TASKS_SUGGESTIONS
+                                                            : firewallBasics
+                                                              ? DEFAULT_FIREWALL_SUGGESTIONS
+                                                              : sshRemoteAccess
+                                                                ? DEFAULT_SSH_SUGGESTIONS
+                                                                : networkTroubleshooting
+                                                                  ? DEFAULT_NETWORK_TROUBLESHOOTING_SUGGESTIONS
+                                                                  : networking
+                                                                    ? DEFAULT_NETWORKING_SUGGESTIONS
+                                                                    : diskUsage
+                                                                      ? DEFAULT_DISK_USAGE_SUGGESTIONS
+                                                                      : journal
+                                                                        ? DEFAULT_JOURNAL_SUGGESTIONS
+                                                                        : services
+                                                                          ? DEFAULT_SERVICES_SUGGESTIONS
+                                                                          : bashScripting
+                                                                            ? DEFAULT_BASH_SCRIPTING_SUGGESTIONS
+                                                                            : shellBasics
+                                                                              ? DEFAULT_SHELL_BASICS_SUGGESTIONS
+                                                                              : textProcessing
+                                                                                ? DEFAULT_TEXT_PROCESSING_SUGGESTIONS
+                                                                                : searching
+                                                                                  ? DEFAULT_SEARCH_SUGGESTIONS
+                                                                                  : pipes
+                                                                                    ? DEFAULT_PIPES_SUGGESTIONS
+                                                                                    : environment
+                                                                                      ? DEFAULT_ENV_SUGGESTIONS
+                                                                                      : packages
+                                                                                        ? DEFAULT_PACKAGES_SUGGESTIONS
+                                                                                        : processes
+                                                                                          ? DEFAULT_PROCESSES_SUGGESTIONS
+                                                                                          : ownership
+                                                                                            ? DEFAULT_OWNERSHIP_SUGGESTIONS
+                                                                                            : permissions
+                                                                                              ? DEFAULT_PERMISSIONS_SUGGESTIONS
+                                                                                              : useFilesystem
+                                                                                                ? DEFAULT_FS_SUGGESTIONS
+                                                                                                : DEFAULT_SUGGESTIONS);
   const prompt = identity
     ? formatUsersIdentityPrompt()
-    : performanceChallenge
-      ? formatPerfChallengePrompt()
-      : performanceOptimization
-        ? formatOptPrompt()
-        : applicationPerformance
-          ? formatAppPrompt()
-          : bootPerformance
-            ? formatBootPrompt()
-            : logsAndPerformanceDiagnosis
-              ? formatLogPerfPrompt()
-              : networkPerformance
-                ? formatNetPerfPrompt()
-                : systemLoadAndBottlenecks
-                  ? formatSystemLoadPrompt()
-                  : processPerformance
-                    ? formatProcessPerformancePrompt()
-                    : diskIoPerformance
-                      ? formatDiskIoPrompt()
-                      : memoryAndSwap
-                        ? formatMemoryAndSwapPrompt()
-                        : cpuMonitoring
-                          ? formatCpuMonitoringPrompt()
-                          : performanceFundamentals
-                            ? formatPerformanceFundamentalsPrompt()
-                            : securityIncidentResponse
-                              ? formatSecurityIncidentResponsePrompt()
-                              : securityMandatoryAccessControl
-                                ? formatMacPrompt(
-                                    securityMandatoryAccessControlState?.currentUser,
-                                  )
-                                : securityAuthenticationPam
-                                  ? formatAuthPamPrompt(
-                                      securityAuthenticationPamState?.currentUser,
+    : automationFundamentals
+      ? formatAutomationFundamentalsPrompt()
+      : performanceChallenge
+        ? formatPerfChallengePrompt()
+        : performanceOptimization
+          ? formatOptPrompt()
+          : applicationPerformance
+            ? formatAppPrompt()
+            : bootPerformance
+              ? formatBootPrompt()
+              : logsAndPerformanceDiagnosis
+                ? formatLogPerfPrompt()
+                : networkPerformance
+                  ? formatNetPerfPrompt()
+                  : systemLoadAndBottlenecks
+                    ? formatSystemLoadPrompt()
+                    : processPerformance
+                      ? formatProcessPerformancePrompt()
+                      : diskIoPerformance
+                        ? formatDiskIoPrompt()
+                        : memoryAndSwap
+                          ? formatMemoryAndSwapPrompt()
+                          : cpuMonitoring
+                            ? formatCpuMonitoringPrompt()
+                            : performanceFundamentals
+                              ? formatPerformanceFundamentalsPrompt()
+                              : securityIncidentResponse
+                                ? formatSecurityIncidentResponsePrompt()
+                                : securityMandatoryAccessControl
+                                  ? formatMacPrompt(
+                                      securityMandatoryAccessControlState?.currentUser,
                                     )
-                                  : securityAuditing
-                                    ? formatSecurityAuditingPrompt()
-                                    : securityUpdates
-                                      ? formatSecurityUpdatesPrompt()
-                                      : securityFirewallHardening
-                                        ? formatFirewallHardeningPrompt()
-                                        : securitySshHardening
-                                          ? formatSshHardeningPrompt(
-                                              securitySshHardeningState?.currentUser,
-                                            )
-                                          : securityPrivilegeManagement
-                                            ? formatPrivilegePrompt(
-                                                securityPrivilegeManagementState?.currentUser,
+                                  : securityAuthenticationPam
+                                    ? formatAuthPamPrompt(
+                                        securityAuthenticationPamState?.currentUser,
+                                      )
+                                    : securityAuditing
+                                      ? formatSecurityAuditingPrompt()
+                                      : securityUpdates
+                                        ? formatSecurityUpdatesPrompt()
+                                        : securityFirewallHardening
+                                          ? formatFirewallHardeningPrompt()
+                                          : securitySshHardening
+                                            ? formatSshHardeningPrompt(
+                                                securitySshHardeningState?.currentUser,
                                               )
-                                            : securityPermissionsAcls
-                                              ? formatAclPrompt(
-                                                  securityPermissionsAclsState?.cwd,
+                                            : securityPrivilegeManagement
+                                              ? formatPrivilegePrompt(
+                                                  securityPrivilegeManagementState?.currentUser,
                                                 )
-                                              : securityAccessControl
-                                                ? formatAccessControlPrompt()
-                                                : securityFundamentals
-                                                  ? formatSecurityFundamentalsPrompt()
-                                                  : backupsAndRecovery
-                                                    ? formatBackupPrompt(
-                                                        backupsState?.cwd,
-                                                      )
-                                                    : systemMonitoring
-                                                      ? formatSystemMonitoringPrompt()
-                                                      : scheduledTasks
-                                                        ? formatScheduledTasksPrompt()
-                                                        : firewallBasics
-                                                          ? formatFirewallPrompt()
-                                                          : sshRemoteAccess
-                                                            ? formatSshPrompt(
-                                                                sshState,
-                                                              )
-                                                            : networkTroubleshooting
-                                                              ? formatNetworkTroubleshootPrompt()
-                                                              : networking
-                                                                ? formatNetworkingPrompt()
-                                                                : diskUsage
-                                                                  ? formatDiskUsagePrompt()
-                                                                  : journal
-                                                                    ? formatLogsJournaldPrompt()
-                                                                    : services
-                                                                      ? formatSystemServicesPrompt()
-                                                                      : bashScripting
-                                                                        ? formatBashScriptingPrompt(
-                                                                            bashScriptState,
-                                                                          )
-                                                                        : shellBasics
-                                                                          ? formatShellBasicsPrompt(
-                                                                              shellState?.cwd,
+                                              : securityPermissionsAcls
+                                                ? formatAclPrompt(
+                                                    securityPermissionsAclsState?.cwd,
+                                                  )
+                                                : securityAccessControl
+                                                  ? formatAccessControlPrompt()
+                                                  : securityFundamentals
+                                                    ? formatSecurityFundamentalsPrompt()
+                                                    : backupsAndRecovery
+                                                      ? formatBackupPrompt(
+                                                          backupsState?.cwd,
+                                                        )
+                                                      : systemMonitoring
+                                                        ? formatSystemMonitoringPrompt()
+                                                        : scheduledTasks
+                                                          ? formatScheduledTasksPrompt()
+                                                          : firewallBasics
+                                                            ? formatFirewallPrompt()
+                                                            : sshRemoteAccess
+                                                              ? formatSshPrompt(
+                                                                  sshState,
+                                                                )
+                                                              : networkTroubleshooting
+                                                                ? formatNetworkTroubleshootPrompt()
+                                                                : networking
+                                                                  ? formatNetworkingPrompt()
+                                                                  : diskUsage
+                                                                    ? formatDiskUsagePrompt()
+                                                                    : journal
+                                                                      ? formatLogsJournaldPrompt()
+                                                                      : services
+                                                                        ? formatSystemServicesPrompt()
+                                                                        : bashScripting
+                                                                          ? formatBashScriptingPrompt(
+                                                                              bashScriptState,
                                                                             )
-                                                                          : textProcessing
-                                                                            ? formatTextProcessingPrompt(
-                                                                                textState?.cwd,
+                                                                          : shellBasics
+                                                                            ? formatShellBasicsPrompt(
+                                                                                shellState?.cwd,
                                                                               )
-                                                                            : searching
-                                                                              ? formatSearchingAndFindingPrompt(
-                                                                                  searchState?.cwd,
+                                                                            : textProcessing
+                                                                              ? formatTextProcessingPrompt(
+                                                                                  textState?.cwd,
                                                                                 )
-                                                                              : pipes
-                                                                                ? formatPipesAndRedirectionPrompt(
-                                                                                    pipesState?.cwd,
+                                                                              : searching
+                                                                                ? formatSearchingAndFindingPrompt(
+                                                                                    searchState?.cwd,
                                                                                   )
-                                                                                : environment
-                                                                                  ? formatEnvironmentVariablesPrompt()
-                                                                                  : packages
-                                                                                    ? formatPackageManagementPrompt()
-                                                                                    : processes
-                                                                                      ? formatProcessesPrompt()
-                                                                                      : ownership
-                                                                                        ? formatOwnershipSudoPrompt()
-                                                                                        : permissions
-                                                                                          ? formatFilePermissionsPrompt()
-                                                                                          : formatTerminalPrompt(
-                                                                                              fsState?.cwd ??
-                                                                                                "/home/learner",
-                                                                                            );
+                                                                                : pipes
+                                                                                  ? formatPipesAndRedirectionPrompt(
+                                                                                      pipesState?.cwd,
+                                                                                    )
+                                                                                  : environment
+                                                                                    ? formatEnvironmentVariablesPrompt()
+                                                                                    : packages
+                                                                                      ? formatPackageManagementPrompt()
+                                                                                      : processes
+                                                                                        ? formatProcessesPrompt()
+                                                                                        : ownership
+                                                                                          ? formatOwnershipSudoPrompt()
+                                                                                          : permissions
+                                                                                            ? formatFilePermissionsPrompt()
+                                                                                            : formatTerminalPrompt(
+                                                                                                fsState?.cwd ??
+                                                                                                  "/home/learner",
+                                                                                              );
 
   useEffect(() => {
     onFsChangeRef.current = onFsChange;
@@ -2422,95 +2449,97 @@ export function TerminalSimulator({
             <span className="text-prompt select-none" aria-hidden="true">
               {identity
                 ? formatUsersIdentityPrompt()
-                : performanceChallenge
-                  ? formatPerfChallengePrompt()
-                  : performanceOptimization
-                    ? formatOptPrompt()
-                    : applicationPerformance
-                      ? formatAppPrompt()
-                      : bootPerformance
-                        ? formatBootPrompt()
-                        : logsAndPerformanceDiagnosis
-                          ? formatLogPerfPrompt()
-                          : networkPerformance
-                            ? formatNetPerfPrompt()
-                            : systemLoadAndBottlenecks
-                              ? formatSystemLoadPrompt()
-                              : processPerformance
-                                ? formatProcessPerformancePrompt()
-                                : diskIoPerformance
-                                  ? formatDiskIoPrompt()
-                                  : memoryAndSwap
-                                    ? formatMemoryAndSwapPrompt()
-                                    : cpuMonitoring
-                                      ? formatCpuMonitoringPrompt()
-                                      : performanceFundamentals
-                                        ? formatPerformanceFundamentalsPrompt()
-                                        : securityIncidentResponse
-                                          ? formatSecurityIncidentResponsePrompt()
-                                          : securityMandatoryAccessControl
-                                            ? formatMacPrompt()
-                                            : securityAuthenticationPam
-                                              ? formatAuthPamPrompt()
-                                              : securityAuditing
-                                                ? formatSecurityAuditingPrompt()
-                                                : securityUpdates
-                                                  ? formatSecurityUpdatesPrompt()
-                                                  : securityFirewallHardening
-                                                    ? formatFirewallHardeningPrompt()
-                                                    : securitySshHardening
-                                                      ? formatSshHardeningPrompt()
-                                                      : securityPrivilegeManagement
-                                                        ? formatPrivilegePrompt()
-                                                        : securityPermissionsAcls
-                                                          ? formatAclPrompt()
-                                                          : securityAccessControl
-                                                            ? formatAccessControlPrompt()
-                                                            : securityFundamentals
-                                                              ? formatSecurityFundamentalsPrompt()
-                                                              : backupsAndRecovery
-                                                                ? formatBackupPrompt()
-                                                                : systemMonitoring
-                                                                  ? formatSystemMonitoringPrompt()
-                                                                  : scheduledTasks
-                                                                    ? formatScheduledTasksPrompt()
-                                                                    : firewallBasics
-                                                                      ? formatFirewallPrompt()
-                                                                      : sshRemoteAccess
-                                                                        ? formatSshPrompt()
-                                                                        : networkTroubleshooting
-                                                                          ? formatNetworkTroubleshootPrompt()
-                                                                          : networking
-                                                                            ? formatNetworkingPrompt()
-                                                                            : diskUsage
-                                                                              ? formatDiskUsagePrompt()
-                                                                              : journal
-                                                                                ? formatLogsJournaldPrompt()
-                                                                                : services
-                                                                                  ? formatSystemServicesPrompt()
-                                                                                  : bashScripting
-                                                                                    ? formatBashScriptingPrompt()
-                                                                                    : shellBasics
-                                                                                      ? formatShellBasicsPrompt()
-                                                                                      : textProcessing
-                                                                                        ? formatTextProcessingPrompt()
-                                                                                        : searching
-                                                                                          ? formatSearchingAndFindingPrompt()
-                                                                                          : pipes
-                                                                                            ? formatPipesAndRedirectionPrompt()
-                                                                                            : environment
-                                                                                              ? formatEnvironmentVariablesPrompt()
-                                                                                              : packages
-                                                                                                ? formatPackageManagementPrompt()
-                                                                                                : processes
-                                                                                                  ? formatProcessesPrompt()
-                                                                                                  : ownership
-                                                                                                    ? formatOwnershipSudoPrompt()
-                                                                                                    : permissions
-                                                                                                      ? formatFilePermissionsPrompt()
-                                                                                                      : formatTerminalPrompt(
-                                                                                                          "/home/learner",
-                                                                                                        )}
+                : automationFundamentals
+                  ? formatAutomationFundamentalsPrompt()
+                  : performanceChallenge
+                    ? formatPerfChallengePrompt()
+                    : performanceOptimization
+                      ? formatOptPrompt()
+                      : applicationPerformance
+                        ? formatAppPrompt()
+                        : bootPerformance
+                          ? formatBootPrompt()
+                          : logsAndPerformanceDiagnosis
+                            ? formatLogPerfPrompt()
+                            : networkPerformance
+                              ? formatNetPerfPrompt()
+                              : systemLoadAndBottlenecks
+                                ? formatSystemLoadPrompt()
+                                : processPerformance
+                                  ? formatProcessPerformancePrompt()
+                                  : diskIoPerformance
+                                    ? formatDiskIoPrompt()
+                                    : memoryAndSwap
+                                      ? formatMemoryAndSwapPrompt()
+                                      : cpuMonitoring
+                                        ? formatCpuMonitoringPrompt()
+                                        : performanceFundamentals
+                                          ? formatPerformanceFundamentalsPrompt()
+                                          : securityIncidentResponse
+                                            ? formatSecurityIncidentResponsePrompt()
+                                            : securityMandatoryAccessControl
+                                              ? formatMacPrompt()
+                                              : securityAuthenticationPam
+                                                ? formatAuthPamPrompt()
+                                                : securityAuditing
+                                                  ? formatSecurityAuditingPrompt()
+                                                  : securityUpdates
+                                                    ? formatSecurityUpdatesPrompt()
+                                                    : securityFirewallHardening
+                                                      ? formatFirewallHardeningPrompt()
+                                                      : securitySshHardening
+                                                        ? formatSshHardeningPrompt()
+                                                        : securityPrivilegeManagement
+                                                          ? formatPrivilegePrompt()
+                                                          : securityPermissionsAcls
+                                                            ? formatAclPrompt()
+                                                            : securityAccessControl
+                                                              ? formatAccessControlPrompt()
+                                                              : securityFundamentals
+                                                                ? formatSecurityFundamentalsPrompt()
+                                                                : backupsAndRecovery
+                                                                  ? formatBackupPrompt()
+                                                                  : systemMonitoring
+                                                                    ? formatSystemMonitoringPrompt()
+                                                                    : scheduledTasks
+                                                                      ? formatScheduledTasksPrompt()
+                                                                      : firewallBasics
+                                                                        ? formatFirewallPrompt()
+                                                                        : sshRemoteAccess
+                                                                          ? formatSshPrompt()
+                                                                          : networkTroubleshooting
+                                                                            ? formatNetworkTroubleshootPrompt()
+                                                                            : networking
+                                                                              ? formatNetworkingPrompt()
+                                                                              : diskUsage
+                                                                                ? formatDiskUsagePrompt()
+                                                                                : journal
+                                                                                  ? formatLogsJournaldPrompt()
+                                                                                  : services
+                                                                                    ? formatSystemServicesPrompt()
+                                                                                    : bashScripting
+                                                                                      ? formatBashScriptingPrompt()
+                                                                                      : shellBasics
+                                                                                        ? formatShellBasicsPrompt()
+                                                                                        : textProcessing
+                                                                                          ? formatTextProcessingPrompt()
+                                                                                          : searching
+                                                                                            ? formatSearchingAndFindingPrompt()
+                                                                                            : pipes
+                                                                                              ? formatPipesAndRedirectionPrompt()
+                                                                                              : environment
+                                                                                                ? formatEnvironmentVariablesPrompt()
+                                                                                                : packages
+                                                                                                  ? formatPackageManagementPrompt()
+                                                                                                  : processes
+                                                                                                    ? formatProcessesPrompt()
+                                                                                                    : ownership
+                                                                                                      ? formatOwnershipSudoPrompt()
+                                                                                                      : permissions
+                                                                                                        ? formatFilePermissionsPrompt()
+                                                                                                        : formatTerminalPrompt(
+                                                                                                            "/home/learner",
+                                                                                                          )}
             </span>
             <span className="sr-only">Loading interactive terminal</span>
           </div>
@@ -2566,123 +2595,126 @@ export function TerminalSimulator({
     const currentBootPerformance = bootPerformanceRef.current;
     const currentApplicationPerformance = applicationPerformanceRef.current;
     const currentPerformanceOptimization = performanceOptimizationRef.current;
+    const currentAutomationFundamentals = automationFundamentalsRef.current;
     const currentPerformanceChallenge = performanceChallengeRef.current;
     const currentPrompt = identity
       ? formatUsersIdentityPrompt()
-      : performanceChallenge
-        ? formatPerfChallengePrompt()
-        : performanceOptimization
-          ? formatOptPrompt()
-          : applicationPerformance
-            ? formatAppPrompt()
-            : bootPerformance
-              ? formatBootPrompt()
-              : logsAndPerformanceDiagnosis
-                ? formatLogPerfPrompt()
-                : networkPerformance
-                  ? formatNetPerfPrompt()
-                  : systemLoadAndBottlenecks
-                    ? formatSystemLoadPrompt()
-                    : processPerformance
-                      ? formatProcessPerformancePrompt()
-                      : diskIoPerformance
-                        ? formatDiskIoPrompt()
-                        : memoryAndSwap
-                          ? formatMemoryAndSwapPrompt()
-                          : cpuMonitoring
-                            ? formatCpuMonitoringPrompt()
-                            : performanceFundamentals
-                              ? formatPerformanceFundamentalsPrompt()
-                              : securityIncidentResponse
-                                ? formatSecurityIncidentResponsePrompt()
-                                : securityMandatoryAccessControl
-                                  ? formatMacPrompt(
-                                      currentMandatoryAccessControl?.currentUser,
-                                    )
-                                  : securityAuthenticationPam
-                                    ? formatAuthPamPrompt(
-                                        currentAuthenticationPam?.currentUser,
+      : automationFundamentals
+        ? formatAutomationFundamentalsPrompt()
+        : performanceChallenge
+          ? formatPerfChallengePrompt()
+          : performanceOptimization
+            ? formatOptPrompt()
+            : applicationPerformance
+              ? formatAppPrompt()
+              : bootPerformance
+                ? formatBootPrompt()
+                : logsAndPerformanceDiagnosis
+                  ? formatLogPerfPrompt()
+                  : networkPerformance
+                    ? formatNetPerfPrompt()
+                    : systemLoadAndBottlenecks
+                      ? formatSystemLoadPrompt()
+                      : processPerformance
+                        ? formatProcessPerformancePrompt()
+                        : diskIoPerformance
+                          ? formatDiskIoPrompt()
+                          : memoryAndSwap
+                            ? formatMemoryAndSwapPrompt()
+                            : cpuMonitoring
+                              ? formatCpuMonitoringPrompt()
+                              : performanceFundamentals
+                                ? formatPerformanceFundamentalsPrompt()
+                                : securityIncidentResponse
+                                  ? formatSecurityIncidentResponsePrompt()
+                                  : securityMandatoryAccessControl
+                                    ? formatMacPrompt(
+                                        currentMandatoryAccessControl?.currentUser,
                                       )
-                                    : securityAuditing
-                                      ? formatSecurityAuditingPrompt()
-                                      : securityUpdates
-                                        ? formatSecurityUpdatesPrompt()
-                                        : securityFirewallHardening
-                                          ? formatFirewallHardeningPrompt()
-                                          : securitySshHardening
-                                            ? formatSshHardeningPrompt(
-                                                currentSshHardening?.currentUser,
-                                              )
-                                            : securityPrivilegeManagement
-                                              ? formatPrivilegePrompt(
-                                                  currentPrivilegeManagement?.currentUser,
+                                    : securityAuthenticationPam
+                                      ? formatAuthPamPrompt(
+                                          currentAuthenticationPam?.currentUser,
+                                        )
+                                      : securityAuditing
+                                        ? formatSecurityAuditingPrompt()
+                                        : securityUpdates
+                                          ? formatSecurityUpdatesPrompt()
+                                          : securityFirewallHardening
+                                            ? formatFirewallHardeningPrompt()
+                                            : securitySshHardening
+                                              ? formatSshHardeningPrompt(
+                                                  currentSshHardening?.currentUser,
                                                 )
-                                              : securityPermissionsAcls
-                                                ? formatAclPrompt(
-                                                    currentPermissionsAcls?.cwd,
+                                              : securityPrivilegeManagement
+                                                ? formatPrivilegePrompt(
+                                                    currentPrivilegeManagement?.currentUser,
                                                   )
-                                                : securityAccessControl
-                                                  ? formatAccessControlPrompt()
-                                                  : securityFundamentals
-                                                    ? formatSecurityFundamentalsPrompt()
-                                                    : backupsAndRecovery
-                                                      ? formatBackupPrompt(
-                                                          currentBackups?.cwd,
-                                                        )
-                                                      : systemMonitoring
-                                                        ? formatSystemMonitoringPrompt()
-                                                        : scheduledTasks
-                                                          ? formatScheduledTasksPrompt()
-                                                          : firewallBasics
-                                                            ? formatFirewallPrompt()
-                                                            : sshRemoteAccess
-                                                              ? formatSshPrompt(
-                                                                  currentSsh,
-                                                                )
-                                                              : networkTroubleshooting
-                                                                ? formatNetworkTroubleshootPrompt()
-                                                                : networking
-                                                                  ? formatNetworkingPrompt()
-                                                                  : diskUsage
-                                                                    ? formatDiskUsagePrompt()
-                                                                    : journal
-                                                                      ? formatLogsJournaldPrompt()
-                                                                      : services
-                                                                        ? formatSystemServicesPrompt()
-                                                                        : bashScripting
-                                                                          ? formatBashScriptingPrompt(
-                                                                              currentBashScript,
-                                                                            )
-                                                                          : shellBasics
-                                                                            ? formatShellBasicsPrompt(
-                                                                                currentShell?.cwd,
+                                                : securityPermissionsAcls
+                                                  ? formatAclPrompt(
+                                                      currentPermissionsAcls?.cwd,
+                                                    )
+                                                  : securityAccessControl
+                                                    ? formatAccessControlPrompt()
+                                                    : securityFundamentals
+                                                      ? formatSecurityFundamentalsPrompt()
+                                                      : backupsAndRecovery
+                                                        ? formatBackupPrompt(
+                                                            currentBackups?.cwd,
+                                                          )
+                                                        : systemMonitoring
+                                                          ? formatSystemMonitoringPrompt()
+                                                          : scheduledTasks
+                                                            ? formatScheduledTasksPrompt()
+                                                            : firewallBasics
+                                                              ? formatFirewallPrompt()
+                                                              : sshRemoteAccess
+                                                                ? formatSshPrompt(
+                                                                    currentSsh,
+                                                                  )
+                                                                : networkTroubleshooting
+                                                                  ? formatNetworkTroubleshootPrompt()
+                                                                  : networking
+                                                                    ? formatNetworkingPrompt()
+                                                                    : diskUsage
+                                                                      ? formatDiskUsagePrompt()
+                                                                      : journal
+                                                                        ? formatLogsJournaldPrompt()
+                                                                        : services
+                                                                          ? formatSystemServicesPrompt()
+                                                                          : bashScripting
+                                                                            ? formatBashScriptingPrompt(
+                                                                                currentBashScript,
                                                                               )
-                                                                            : textProcessing
-                                                                              ? formatTextProcessingPrompt(
-                                                                                  currentText?.cwd,
+                                                                            : shellBasics
+                                                                              ? formatShellBasicsPrompt(
+                                                                                  currentShell?.cwd,
                                                                                 )
-                                                                              : searching
-                                                                                ? formatSearchingAndFindingPrompt(
-                                                                                    currentSearch?.cwd,
+                                                                              : textProcessing
+                                                                                ? formatTextProcessingPrompt(
+                                                                                    currentText?.cwd,
                                                                                   )
-                                                                                : pipes
-                                                                                  ? formatPipesAndRedirectionPrompt(
-                                                                                      currentPipes?.cwd,
+                                                                                : searching
+                                                                                  ? formatSearchingAndFindingPrompt(
+                                                                                      currentSearch?.cwd,
                                                                                     )
-                                                                                  : environment
-                                                                                    ? formatEnvironmentVariablesPrompt()
-                                                                                    : packages
-                                                                                      ? formatPackageManagementPrompt()
-                                                                                      : processes
-                                                                                        ? formatProcessesPrompt()
-                                                                                        : ownership
-                                                                                          ? formatOwnershipSudoPrompt()
-                                                                                          : permissions
-                                                                                            ? formatFilePermissionsPrompt()
-                                                                                            : formatTerminalPrompt(
-                                                                                                currentFs?.cwd ??
-                                                                                                  "/home/learner",
-                                                                                              );
+                                                                                  : pipes
+                                                                                    ? formatPipesAndRedirectionPrompt(
+                                                                                        currentPipes?.cwd,
+                                                                                      )
+                                                                                    : environment
+                                                                                      ? formatEnvironmentVariablesPrompt()
+                                                                                      : packages
+                                                                                        ? formatPackageManagementPrompt()
+                                                                                        : processes
+                                                                                          ? formatProcessesPrompt()
+                                                                                          : ownership
+                                                                                            ? formatOwnershipSudoPrompt()
+                                                                                            : permissions
+                                                                                              ? formatFilePermissionsPrompt()
+                                                                                              : formatTerminalPrompt(
+                                                                                                  currentFs?.cwd ??
+                                                                                                    "/home/learner",
+                                                                                                );
 
     if (trimmed) {
       setCommandHistory((prev) =>
@@ -2956,6 +2988,37 @@ export function TerminalSimulator({
       networkPerformanceRef.current = state;
       setNetworkPerformanceState(state);
       onNetworkPerformanceChangeRef.current?.(state);
+
+      if (result.kind === "clear") {
+        setHistory([]);
+        notifyCommandRun();
+        return;
+      }
+
+      if (result.kind === "empty") {
+        setHistory((prev) => [
+          ...prev,
+          { command: "", output: [], prompt: currentPrompt },
+        ]);
+        notifyCommandRun();
+        return;
+      }
+
+      setHistory((prev) => [
+        ...prev,
+        { command: raw, output: result.lines, prompt: currentPrompt },
+      ]);
+      notifyCommandRun();
+      return;
+    }
+
+    if (automationFundamentals && currentAutomationFundamentals) {
+      const { result, state } = simulateAutomationFundamentalsCommand(
+        raw,
+        currentAutomationFundamentals,
+      );
+      automationFundamentalsRef.current = state;
+      setAutomationFundamentalsState(state);
 
       if (result.kind === "clear") {
         setHistory([]);

@@ -79,7 +79,7 @@ Registered metadata lives in `src/config/automation.ts`. Lesson pages open only 
 
 | #   | ID / slug                  | Title                                 | Route                                        | Status                                              |
 | --- | -------------------------- | ------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| 1   | `fundamentals`             | Automation Fundamentals               | `/learn/automation/fundamentals`             | Available (content not yet implemented; not linked) |
+| 1   | `fundamentals`             | Automation Fundamentals               | `/learn/automation/fundamentals`             | Available                                           |
 | 2   | `advanced-bash-scripting`  | Advanced Bash Scripting               | `/learn/automation/advanced-bash-scripting`  | Coming soon                                         |
 | 3   | `bash-error-handling`      | Bash Error Handling and Reliability   | `/learn/automation/bash-error-handling`      | Coming soon                                         |
 | 4   | `task-scheduling`          | Task Scheduling and Automation        | `/learn/automation/task-scheduling`          | Coming soon                                         |

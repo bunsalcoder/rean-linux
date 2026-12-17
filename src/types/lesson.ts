@@ -87,7 +87,8 @@ export type LessonTerminalPreset =
   | "boot-performance"
   | "application-performance"
   | "performance-optimization"
-  | "linux-performance-challenge";
+  | "linux-performance-challenge"
+  | "automation-fundamentals";
 
 export type LessonBlock =
   | {
@@ -324,7 +325,11 @@ export type LessonBlock =
         | "performance-optimization-assessment"
         | "performance-optimization-knowledge-check"
         | "performance-optimization-quiz"
-        | "linux-performance-challenge-practice";
+        | "linux-performance-challenge-practice"
+        | "automation-fundamentals-decision-lab"
+        | "automation-fundamentals-idempotency-lab"
+        | "automation-fundamentals-workflow"
+        | "automation-fundamentals-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.
@@ -420,7 +425,12 @@ export type LessonContentSection = {
 };
 
 export type LessonLevel =
-  "beginner" | "essentials" | "administration" | "security" | "performance";
+  | "beginner"
+  | "essentials"
+  | "administration"
+  | "security"
+  | "performance"
+  | "automation";
 
 /** Curriculum availability — no persisted learner progress. */
 export type LessonStatus = "available" | "completed" | "coming-soon";
