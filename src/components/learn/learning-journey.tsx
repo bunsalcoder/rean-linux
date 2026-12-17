@@ -21,7 +21,7 @@ import type { LessonStatus } from "@/types/lesson";
 export function LearningJourney() {
   return (
     <ol
-      aria-label="Learning path from beginner foundations to DevOps"
+      aria-label="Learning path from beginner foundations to automation and DevOps"
       className="relative mt-12 sm:mt-16"
     >
       {learningLevels.map((level, index) => (
@@ -56,7 +56,8 @@ function stageCtaLabel(level: LearningLevel) {
       return level.slug === "essentials" ||
         level.slug === "administration" ||
         level.slug === "security" ||
-        level.slug === "performance"
+        level.slug === "performance" ||
+        level.slug === "automation"
         ? "Explore the curriculum"
         : "Begin this path";
 
