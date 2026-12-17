@@ -84,13 +84,7 @@ export function isPerfChallengeScenarioId(
 }
 
 export type PerfPrimaryBottleneck =
-  | "cpu"
-  | "memory"
-  | "disk"
-  | "network"
-  | "application"
-  | "none"
-  | "mixed";
+  "cpu" | "memory" | "disk" | "network" | "application" | "none" | "mixed";
 
 // ---------------------------------------------------------------------------
 // State types
@@ -464,7 +458,11 @@ function createBaseState(): Omit<SimulatedPerfChallengeState, "scenarioId"> {
 function normalizeCpuIdle(cpu: PerfCpuMetrics): void {
   cpu.idlePercent = round1(
     clamp(
-      100 - cpu.userPercent - cpu.systemPercent - cpu.iowaitPercent - cpu.stealPercent,
+      100 -
+        cpu.userPercent -
+        cpu.systemPercent -
+        cpu.iowaitPercent -
+        cpu.stealPercent,
       0,
       100,
     ),
@@ -475,7 +473,10 @@ function normalizeCpuIdle(cpu: PerfCpuMetrics): void {
 // Scenario overlays
 // ---------------------------------------------------------------------------
 
-function addProcess(state: SimulatedPerfChallengeState, row: PerfProcessRow): void {
+function addProcess(
+  state: SimulatedPerfChallengeState,
+  row: PerfProcessRow,
+): void {
   state.processes = [...state.processes, row];
 }
 
@@ -881,7 +882,8 @@ function applyScenario(
       if (pg) {
         pg.state = "D";
         pg.cpuPercent = 9.0;
-        pg.command = "postgres: rean-api rean 192.168.1.20(54322) SELECT (slow)";
+        pg.command =
+          "postgres: rean-api rean 192.168.1.20(54322) SELECT (slow)";
       }
       state.journalErrorLines = [
         `Dec 17 09:41:12 ${PERF_CHALLENGE_HOST} rean-api[1340]: ERROR db query exceeded 5000ms (connection pool 20/20)`,
@@ -1032,7 +1034,10 @@ export function createInitialPerfChallengeState(
   const state: SimulatedPerfChallengeState = {
     scenarioId,
     ...base,
-    cpu: { ...base.cpu, loadAvg: [...base.cpu.loadAvg] as [number, number, number] },
+    cpu: {
+      ...base.cpu,
+      loadAvg: [...base.cpu.loadAvg] as [number, number, number],
+    },
     memory: { ...base.memory },
     disk: { ...base.disk },
     network: { ...base.network },
@@ -1102,7 +1107,9 @@ function formatTop(state: SimulatedPerfChallengeState): string[] {
     "",
     `${pad("PID", 6)} ${padEnd("USER", 9)} ${pad("NI", 3)} ${pad("S", 2)} ${pad("%CPU", 6)} ${pad("%MEM", 6)}  COMMAND`,
   ];
-  const sorted = [...state.processes].sort((a, b) => b.cpuPercent - a.cpuPercent);
+  const sorted = [...state.processes].sort(
+    (a, b) => b.cpuPercent - a.cpuPercent,
+  );
   for (const p of sorted.slice(0, 12)) {
     lines.push(
       `${pad(p.pid, 6)} ${padEnd(p.user, 9)} ${pad(p.nice, 3)} ${pad(p.state, 2)} ${pad(p.cpuPercent.toFixed(1), 6)} ${pad(p.memPercent.toFixed(1), 6)}  ${p.command}`,
@@ -1112,10 +1119,11 @@ function formatTop(state: SimulatedPerfChallengeState): string[] {
   return lines;
 }
 
-function formatPs(state: SimulatedPerfChallengeState, sortMem: boolean): string[] {
-  const lines = [
-    "USER         PID %CPU %MEM    VSZ   RSS S  NI COMMAND",
-  ];
+function formatPs(
+  state: SimulatedPerfChallengeState,
+  sortMem: boolean,
+): string[] {
+  const lines = ["USER         PID %CPU %MEM    VSZ   RSS S  NI COMMAND"];
   const sorted = [...state.processes].sort((a, b) =>
     sortMem ? b.memPercent - a.memPercent : b.cpuPercent - a.cpuPercent,
   );
@@ -1130,7 +1138,10 @@ function formatPs(state: SimulatedPerfChallengeState, sortMem: boolean): string[
   return lines;
 }
 
-function formatFree(state: SimulatedPerfChallengeState, human: boolean): string[] {
+function formatFree(
+  state: SimulatedPerfChallengeState,
+  human: boolean,
+): string[] {
   const m = state.memory;
   const free = Math.max(0, m.totalMiB - m.usedMiB - m.buffersMiB - m.cachedMiB);
   const fmt = (mib: number): string =>
@@ -1190,7 +1201,7 @@ function formatIotop(state: SimulatedPerfChallengeState): string[] {
     (p) => p.state === "D" || p.command.includes("export-dump"),
   );
   const lines = [
-    `Total DISK READ: ${(state.disk.readMBps).toFixed(2)} M/s | Total DISK WRITE: ${(state.disk.writeMBps).toFixed(2)} M/s`,
+    `Total DISK READ: ${state.disk.readMBps.toFixed(2)} M/s | Total DISK WRITE: ${state.disk.writeMBps.toFixed(2)} M/s`,
     "",
     "  TID  PRIO  USER     DISK READ   DISK WRITE   IO>    COMMAND",
   ];
@@ -1253,7 +1264,10 @@ function formatSsTan(state: SimulatedPerfChallengeState): string[] {
     `${padEnd("LISTEN", 10)} ${pad(0, 7)} ${pad(0, 7)} 127.0.0.1:5432          0.0.0.0:*`,
   ];
   const congested = state.network.retransPerSec > 5;
-  const rows = Math.min(6, Math.max(2, Math.round(state.network.established / 70)));
+  const rows = Math.min(
+    6,
+    Math.max(2, Math.round(state.network.established / 70)),
+  );
   for (let i = 0; i < rows; i++) {
     const backlog = congested && i < 2;
     lines.push(
@@ -1308,7 +1322,11 @@ function formatJournal(
   args: string[],
 ): string[] {
   const joined = args.join(" ");
-  if (joined.includes("-p err") || joined.includes("-p 3") || joined.includes("priority=err")) {
+  if (
+    joined.includes("-p err") ||
+    joined.includes("-p 3") ||
+    joined.includes("priority=err")
+  ) {
     if (state.journalErrorLines.length === 0) {
       return ["-- No error-priority entries in this simulated window --"];
     }
@@ -1332,17 +1350,15 @@ function formatDmesg(state: SimulatedPerfChallengeState): string[] {
   return [...state.dmesgLines, "", "(simulated dmesg — fictional ring buffer)"];
 }
 
-const SERVICE_META: Record<
-  string,
-  { description: string; enabled: boolean }
-> = {
-  "rean-api": { description: "Rean API application", enabled: true },
-  postgresql: { description: "PostgreSQL database server", enabled: true },
-  nginx: { description: "nginx web server", enabled: true },
-  redis: { description: "Redis in-memory cache", enabled: true },
-  "redis-server": { description: "Redis in-memory cache", enabled: true },
-  ssh: { description: "OpenSSH server daemon", enabled: true },
-};
+const SERVICE_META: Record<string, { description: string; enabled: boolean }> =
+  {
+    "rean-api": { description: "Rean API application", enabled: true },
+    postgresql: { description: "PostgreSQL database server", enabled: true },
+    nginx: { description: "nginx web server", enabled: true },
+    redis: { description: "Redis in-memory cache", enabled: true },
+    "redis-server": { description: "Redis in-memory cache", enabled: true },
+    ssh: { description: "OpenSSH server daemon", enabled: true },
+  };
 
 function formatSystemctlStatus(
   state: SimulatedPerfChallengeState,
@@ -1393,7 +1409,10 @@ function formatSystemdAnalyze(
       (b) =>
         `${pad(b.seconds >= 1 ? `${b.seconds.toFixed(3)}s` : `${Math.round(b.seconds * 1000)}ms`, 12)} ${b.unit}`,
     );
-    lines.push("", "(simulated systemd-analyze blame — fictional startup times)");
+    lines.push(
+      "",
+      "(simulated systemd-analyze blame — fictional startup times)",
+    );
     return lines;
   }
   if (sub === "critical-chain") {
@@ -1415,13 +1434,22 @@ function formatSystemdAnalyze(
   ];
 }
 
-function formatPing(state: SimulatedPerfChallengeState, args: string[]): string[] {
+function formatPing(
+  state: SimulatedPerfChallengeState,
+  args: string[],
+): string[] {
   const target =
-    args.find((a) => !a.startsWith("-") && !/^\d+$/.test(a)) ?? state.network.gateway;
+    args.find((a) => !a.startsWith("-") && !/^\d+$/.test(a)) ??
+    state.network.gateway;
   const n = state.network;
   const base = n.rttMs;
   const jitter = n.jitterMs;
-  const samples = [base, base + jitter * 0.6, base - jitter * 0.4, base + jitter];
+  const samples = [
+    base,
+    base + jitter * 0.6,
+    base - jitter * 0.4,
+    base + jitter,
+  ];
   const lines = [`PING ${target} (${target}) 56(84) bytes of data.`];
   samples.forEach((rtt, i) => {
     lines.push(
@@ -1442,10 +1470,14 @@ function formatPing(state: SimulatedPerfChallengeState, args: string[]): string[
   return lines;
 }
 
-function formatDig(state: SimulatedPerfChallengeState, args: string[]): string[] {
+function formatDig(
+  state: SimulatedPerfChallengeState,
+  args: string[],
+): string[] {
   const name =
-    args.find((a) => !a.startsWith("@") && !a.startsWith("-") && a.includes(".")) ??
-    "payments-svc.internal";
+    args.find(
+      (a) => !a.startsWith("@") && !a.startsWith("-") && a.includes("."),
+    ) ?? "payments-svc.internal";
   const q = state.network.dnsQueryMs;
   return [
     `; <<>> DiG 9.18 <<>> ${name}`,
@@ -1556,7 +1588,10 @@ export function simulatePerfChallengeCommand(
   }
   if (cmd === "free") {
     const human = rest.includes("-h") || joined.includes("-h");
-    return { result: { kind: "output", lines: formatFree(state, human) }, state };
+    return {
+      result: { kind: "output", lines: formatFree(state, human) },
+      state,
+    };
   }
   if (cmd === "vmstat") {
     return { result: { kind: "output", lines: formatVmstat(state) }, state };
@@ -1578,7 +1613,11 @@ export function simulatePerfChallengeCommand(
     return { result: { kind: "output", lines: formatDu(pathArg) }, state };
   }
   if (cmd === "ss") {
-    if (rest.includes("-tan") || joined.includes("-tan") || rest.includes("-tn")) {
+    if (
+      rest.includes("-tan") ||
+      joined.includes("-tan") ||
+      rest.includes("-tn")
+    ) {
       return { result: { kind: "output", lines: formatSsTan(state) }, state };
     }
     return { result: { kind: "output", lines: formatSsSummary(state) }, state };
@@ -1596,13 +1635,19 @@ export function simulatePerfChallengeCommand(
     return {
       result: {
         kind: "output",
-        lines: ['Try "ip -s link", "ip addr", or "ip route".', "(simulated ip)"],
+        lines: [
+          'Try "ip -s link", "ip addr", or "ip route".',
+          "(simulated ip)",
+        ],
       },
       state,
     };
   }
   if (cmd === "journalctl") {
-    return { result: { kind: "output", lines: formatJournal(state, rest) }, state };
+    return {
+      result: { kind: "output", lines: formatJournal(state, rest) },
+      state,
+    };
   }
   if (cmd === "dmesg") {
     return { result: { kind: "output", lines: formatDmesg(state) }, state };
@@ -1632,7 +1677,10 @@ export function simulatePerfChallengeCommand(
     };
   }
   if (cmd === "ping") {
-    return { result: { kind: "output", lines: formatPing(state, rest) }, state };
+    return {
+      result: { kind: "output", lines: formatPing(state, rest) },
+      state,
+    };
   }
   if (cmd === "dig" || cmd === "nslookup" || cmd === "host") {
     return { result: { kind: "output", lines: formatDig(state, rest) }, state };

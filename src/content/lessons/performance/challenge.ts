@@ -114,7 +114,8 @@ export const performanceChallengeLesson = {
             },
             {
               term: "Primary services",
-              description: "`rean-api`, `postgresql`, `nginx` (optional `redis`)",
+              description:
+                "`rean-api`, `postgresql`, `nginx` (optional `redis`)",
             },
           ],
         },

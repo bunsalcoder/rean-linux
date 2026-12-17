@@ -102,11 +102,7 @@ export type PerformanceChallengeTaskId =
 export type PerformanceChallengeDifficulty = "easy" | "medium" | "hard";
 
 export type PerformanceChallengeAnswerKind =
-  | "single-choice"
-  | "multi-choice"
-  | "text"
-  | "command"
-  | "remediation";
+  "single-choice" | "multi-choice" | "text" | "command" | "remediation";
 
 export type PerformanceChallengeOption = {
   key: string;
@@ -142,12 +138,7 @@ export type PerformanceChallengeEvidence = {
 // ---------------------------------------------------------------------------
 
 export type PerformanceChallengePrimaryBottleneck =
-  | "cpu"
-  | "memory"
-  | "disk"
-  | "network"
-  | "application"
-  | "unknown";
+  "cpu" | "memory" | "disk" | "network" | "application" | "unknown";
 
 export type PerformanceChallengeEnvState = {
   primaryBottleneck: PerformanceChallengePrimaryBottleneck;
@@ -347,7 +338,10 @@ export function validateTaskAnswer(
   }
 
   if (task.answerKind === "remediation") {
-    return setsEqual(ctx.selectedRemediations, task.correctRemediationIds ?? []);
+    return setsEqual(
+      ctx.selectedRemediations,
+      task.correctRemediationIds ?? [],
+    );
   }
 
   return false;
@@ -417,8 +411,16 @@ export function buildChallengeEvidence(
     ss: make("ss", "Socket summary", "ss -s"),
     ssTan: make("ssTan", "TCP connection table", "ss -tan"),
     ipLink: make("ipLink", "Interface counters", "ip -s link"),
-    journalErr: make("journalErr", "Error-priority journal", "journalctl -p err"),
-    journalApi: make("journalApi", "rean-api journal", "journalctl -u rean-api"),
+    journalErr: make(
+      "journalErr",
+      "Error-priority journal",
+      "journalctl -p err",
+    ),
+    journalApi: make(
+      "journalApi",
+      "rean-api journal",
+      "journalctl -u rean-api",
+    ),
     dmesg: make("dmesg", "Kernel ring buffer", "dmesg"),
     analyze: make("analyze", "Boot timing summary", "systemd-analyze"),
     blame: make("blame", "Per-unit startup time", "systemd-analyze blame"),
@@ -616,9 +618,15 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
         label:
           "Latency is time per request (p95 = 92 ms); throughput is requests completed per second (150 req/s)",
       },
-      { key: "B", label: "Latency and throughput are two names for the same metric" },
+      {
+        key: "B",
+        label: "Latency and throughput are two names for the same metric",
+      },
       { key: "C", label: "Throughput is measured in milliseconds per request" },
-      { key: "D", label: "Latency can only be measured after throughput reaches zero" },
+      {
+        key: "D",
+        label: "Latency can only be measured after throughput reaches zero",
+      },
     ],
     correctKeys: ["A"],
     basePoints: 10,
@@ -641,7 +649,8 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     options: [
       {
         key: "A",
-        label: "A run queue longer than the CPU count while CPUs are ~100% busy",
+        label:
+          "A run queue longer than the CPU count while CPUs are ~100% busy",
       },
       { key: "B", label: "CPU utilization at 60% with an empty run queue" },
       { key: "C", label: "Any non-zero idle percentage" },
@@ -686,7 +695,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
       "High %user with very low %iowait means the CPUs are busy executing user-space code — a compute/CPU-bound condition. It is not an I/O wait problem (which would show high %wa) and not idle.",
     answerKind: "single-choice",
     options: [
-      { key: "A", label: "The CPUs are busy running user-space work (CPU-bound)" },
+      {
+        key: "A",
+        label: "The CPUs are busy running user-space work (CPU-bound)",
+      },
       { key: "B", label: "The CPUs are mostly waiting on disk I/O" },
       { key: "C", label: "The CPUs are idle and under-used" },
       { key: "D", label: "The system is blocked on network sockets" },
@@ -734,7 +746,8 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     options: [
       {
         key: "A",
-        label: "The system is I/O-bound — CPUs wait on slow storage, not computation",
+        label:
+          "The system is I/O-bound — CPUs wait on slow storage, not computation",
       },
       { key: "B", label: "The system is CPU-bound and needs more cores" },
       { key: "C", label: "I/O wait always means the network is down" },
@@ -766,9 +779,15 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
         label:
           "'available' accounts for reclaimable cache; low 'free' alone is normal, low 'available' signals real pressure",
       },
-      { key: "B", label: "'free' and 'available' are always identical on Linux" },
+      {
+        key: "B",
+        label: "'free' and 'available' are always identical on Linux",
+      },
       { key: "C", label: "'available' only counts swap, never RAM" },
-      { key: "D", label: "Low 'free' always means the system is out of memory" },
+      {
+        key: "D",
+        label: "Low 'free' always means the system is out of memory",
+      },
     ],
     correctKeys: ["A"],
     basePoints: 10,
@@ -812,7 +831,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
         key: "A",
         label: "Immediately run `swapoff` to make swap usage disappear",
       },
-      { key: "B", label: "Identify and reduce the process driving memory demand" },
+      {
+        key: "B",
+        label: "Identify and reduce the process driving memory demand",
+      },
       { key: "C", label: "Add RAM or move workload off the host" },
       { key: "D", label: "Correlate si/so with the top memory consumers" },
     ],
@@ -840,7 +862,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
       { key: "A", label: "await (per-request latency) is high" },
       { key: "B", label: "Throughput in MB/s is the only thing that matters" },
       { key: "C", label: "IOPS alone proves the disk is healthy" },
-      { key: "D", label: "Disk latency cannot affect application response time" },
+      {
+        key: "D",
+        label: "Disk latency cannot affect application response time",
+      },
     ],
     correctKeys: ["A"],
     basePoints: 10,
@@ -879,7 +904,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
       "%util near 100% plus a deep queue and a D-state writer means the device is saturated — requests pile up faster than the disk can serve them. The fix targets the I/O workload or storage, not CPU scheduling.",
     answerKind: "single-choice",
     options: [
-      { key: "A", label: "The storage device is saturated and is the bottleneck" },
+      {
+        key: "A",
+        label: "The storage device is saturated and is the bottleneck",
+      },
       { key: "B", label: "The disk is idle and over-provisioned" },
       { key: "C", label: "The CPU scheduler is misconfigured" },
       { key: "D", label: "The network card is dropping packets" },
@@ -954,7 +982,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
       { key: "A", label: "renice the job to a higher nice value (e.g. 10)" },
       { key: "B", label: "renice the job to a negative nice value (e.g. -10)" },
       { key: "C", label: "Give every process nice 0 so none has priority" },
-      { key: "D", label: "Raise the API workers to real-time priority immediately" },
+      {
+        key: "D",
+        label: "Raise the API workers to real-time priority immediately",
+      },
     ],
     correctKeys: ["A"],
     basePoints: 10,
@@ -980,7 +1011,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
         key: "A",
         label: "Demand is ~1.9x the CPUs — the system is oversubscribed",
       },
-      { key: "B", label: "Load of 7.6 is always healthy regardless of CPU count" },
+      {
+        key: "B",
+        label: "Load of 7.6 is always healthy regardless of CPU count",
+      },
       { key: "C", label: "It means exactly 7.6% CPU utilization" },
       { key: "D", label: "Load average has no relationship to CPU count" },
     ],
@@ -1039,8 +1073,7 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     difficulty: "medium",
     scenario:
       "`ping` to the gateway shows ~182 ms RTT with large variation, 2.6% packet loss, and interface counters show dropped packets.",
-    instructions:
-      "Which description matches these symptoms most precisely?",
+    instructions: "Which description matches these symptoms most precisely?",
     scenarioId: "network-latency",
     evidenceIds: ["ping", "ipLink"],
     hint: "Separate the average delay, its variability, and the fraction of packets lost.",
@@ -1093,7 +1126,10 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
       "A fast ping shows the data path is fine, but the ~860 ms DNS query time means name resolution is the bottleneck. The fix targets the resolver/DNS configuration, not the link or TCP tuning.",
     answerKind: "single-choice",
     options: [
-      { key: "A", label: "DNS resolution is slow — fix the resolver, not the link" },
+      {
+        key: "A",
+        label: "DNS resolution is slow — fix the resolver, not the link",
+      },
       { key: "B", label: "The raw network path is congested" },
       { key: "C", label: "The CPU is saturated" },
       { key: "D", label: "The disk is the bottleneck" },
@@ -1227,8 +1263,7 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     difficulty: "medium",
     scenario:
       "blame shows rean-api.service at ~42s, and the critical-chain output lists it with a large '+42.310s'.",
-    instructions:
-      "Which unit should you target first to shorten boot time?",
+    instructions: "Which unit should you target first to shorten boot time?",
     scenarioId: "boot-slow",
     evidenceIds: ["blame", "criticalChain"],
     hint: "The critical chain shows the serialized dependency that gates reaching the target.",
@@ -1263,7 +1298,8 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     options: [
       {
         key: "A",
-        label: "A heavy latency tail — many requests are slow even if the median is okay",
+        label:
+          "A heavy latency tail — many requests are slow even if the median is okay",
       },
       { key: "B", label: "All requests take exactly 180 ms" },
       { key: "C", label: "The system is faster than the baseline" },
@@ -1368,7 +1404,8 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     options: [
       {
         key: "A",
-        label: "API latency improves, but the batch report takes longer to complete",
+        label:
+          "API latency improves, but the batch report takes longer to complete",
       },
       { key: "B", label: "There is no trade-off; everything gets faster" },
       { key: "C", label: "It permanently deletes the batch job" },
@@ -1427,8 +1464,7 @@ export const PERFORMANCE_CHALLENGE_TASKS: Record<
     difficulty: "hard",
     scenario:
       "Incident A on rean-perf-01: load ~7 on 4 CPUs, available memory ~300 MiB with active swap in/out, moderate I/O wait, and CPU %user only ~42%. Use the evidence panels and terminal.",
-    instructions:
-      "Identify the primary bottleneck for Incident A.",
+    instructions: "Identify the primary bottleneck for Incident A.",
     scenarioId: "incident-a",
     evidenceIds: ["uptime", "free", "vmstat", "iostat", "top"],
     requiresTerminal: true,
@@ -1541,7 +1577,9 @@ export const MAX_PERFORMANCE_CHALLENGE_SCORE = Object.values(
 export function getPerformanceChallengeCategory(
   id: PerformanceChallengeCategoryId,
 ): PerformanceChallengeCategory | undefined {
-  return PERFORMANCE_CHALLENGE_CATEGORIES.find((category) => category.id === id);
+  return PERFORMANCE_CHALLENGE_CATEGORIES.find(
+    (category) => category.id === id,
+  );
 }
 
 export function getPerformanceChallengeTask(

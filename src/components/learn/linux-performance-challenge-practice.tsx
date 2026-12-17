@@ -636,9 +636,7 @@ function TaskWorkspace({ task }: { task: PerformanceChallengeTask }) {
 
       <div className="flex flex-wrap gap-2">
         <Button type="button" disabled={submitDisabled} onClick={submit}>
-          {task.answerKind === "command"
-            ? "Submit command"
-            : "Submit answer"}
+          {task.answerKind === "command" ? "Submit command" : "Submit answer"}
         </Button>
         {!taskStats.hintRevealed && !isDone ? (
           <Button
@@ -751,15 +749,13 @@ export function LinuxPerformanceChallengeProgress() {
       <Callout title="Scoring">
         <p>
           First correct attempt awards full task points. Correct after a retry
-          awards {Math.round(PERFORMANCE_CHALLENGE_SCORING.retryMultiplier * 100)}
-          % of base. Each hint reduces the multiplier by{" "}
-          {Math.round(
-            PERFORMANCE_CHALLENGE_SCORING.hintPenaltyFraction * 100,
-          )}
-          % (floor{" "}
-          {Math.round(PERFORMANCE_CHALLENGE_SCORING.minMultiplier * 100)}%).
-          Incorrect submissions earn no points for that attempt. Progress is not
-          saved outside this page session.
+          awards{" "}
+          {Math.round(PERFORMANCE_CHALLENGE_SCORING.retryMultiplier * 100)}% of
+          base. Each hint reduces the multiplier by{" "}
+          {Math.round(PERFORMANCE_CHALLENGE_SCORING.hintPenaltyFraction * 100)}%
+          (floor {Math.round(PERFORMANCE_CHALLENGE_SCORING.minMultiplier * 100)}
+          %). Incorrect submissions earn no points for that attempt. Progress is
+          not saved outside this page session.
         </p>
       </Callout>
     </div>
