@@ -28,7 +28,6 @@ export const advancedBashScriptingLesson = {
     next: {
       label: "Bash Error Handling and Reliability",
       href: "/learn/automation/bash-error-handling",
-      unavailable: true,
     },
   },
   intro: [
@@ -665,7 +664,7 @@ done`,
         {
           type: "callout",
           title: "Next up",
-          text: "Next: **Bash Error Handling and Reliability** (coming soon) — validation, logging, traps, and defensive patterns that make these scripts safer to run unattended.",
+          text: "Next: [Bash Error Handling and Reliability](/learn/automation/bash-error-handling) — exit status, validation, retries, traps, logging, and defensive patterns that make these scripts safer to run unattended.",
         },
       ],
     },

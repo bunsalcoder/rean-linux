@@ -81,7 +81,7 @@ Registered metadata lives in `src/config/automation.ts`. Lesson pages open only 
 | --- | -------------------------- | ------------------------------------- | -------------------------------------------- | ----------- |
 | 1   | `fundamentals`             | Automation Fundamentals               | `/learn/automation/fundamentals`             | Available   |
 | 2   | `advanced-bash-scripting`  | Advanced Bash Scripting               | `/learn/automation/advanced-bash-scripting`  | Available   |
-| 3   | `bash-error-handling`      | Bash Error Handling and Reliability   | `/learn/automation/bash-error-handling`      | Coming soon |
+| 3   | `bash-error-handling`      | Bash Error Handling and Reliability   | `/learn/automation/bash-error-handling`      | Available   |
 | 4   | `task-scheduling`          | Task Scheduling and Automation        | `/learn/automation/task-scheduling`          | Coming soon |
 | 5   | `configuration-management` | Configuration Management Fundamentals | `/learn/automation/configuration-management` | Coming soon |
 | 6   | `ansible-fundamentals`     | Ansible Fundamentals                  | `/learn/automation/ansible-fundamentals`     | Coming soon |
