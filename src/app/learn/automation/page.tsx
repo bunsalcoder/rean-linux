@@ -65,9 +65,9 @@ export default function AutomationLearnPage() {
         </h2>
         <p className="text-muted-foreground mt-2 max-w-xl text-sm leading-relaxed sm:text-[0.9375rem]">
           Twelve lessons make up this stage — from automation fundamentals
-          through the final Linux Automation and DevOps Challenge. Lesson 1 is
-          available now; Lessons 2–12 remain upcoming until implemented. Follow
-          the order below for the planned learning path.
+          through the final Linux Automation and DevOps Challenge. Lessons 1–2
+          are available now; Lessons 3–12 remain upcoming until implemented.
+          Follow the order below for the planned learning path.
         </p>
         <AutomationLessonJourney />
       </section>

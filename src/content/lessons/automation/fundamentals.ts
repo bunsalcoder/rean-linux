@@ -28,7 +28,6 @@ export const automationFundamentalsLesson = {
     next: {
       label: "Advanced Bash Scripting",
       href: "/learn/automation/advanced-bash-scripting",
-      unavailable: true,
     },
   },
   intro: [
@@ -584,7 +583,7 @@ export const automationFundamentalsLesson = {
         {
           type: "callout",
           title: "Next up",
-          text: "Next: **Advanced Bash Scripting** (coming soon) — structure, functions, arguments, and reusable scripts that become the building blocks of later automation.",
+          text: "Next: [Advanced Bash Scripting](/learn/automation/advanced-bash-scripting) — structure, functions, arguments, and reusable scripts that become the building blocks of later automation.",
         },
       ],
     },

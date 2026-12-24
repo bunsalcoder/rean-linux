@@ -82,9 +82,9 @@ export const automationLessons: readonly AutomationLesson[] = [
     title: "Advanced Bash Scripting",
     description:
       "Build reusable Bash scripts with solid structure, functions, arguments, and control flow.",
-    duration: "25–30 min",
+    duration: "30–40 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/automation/advanced-bash-scripting",
     topics: [
       "Script structure",
