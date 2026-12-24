@@ -79,6 +79,13 @@ import { TaskSchedulingDecisionLab } from "@/components/learn/task-scheduling-de
 import { TaskSchedulingJobSimulator } from "@/components/learn/task-scheduling-job-simulator";
 import { TaskSchedulingReliabilityLab } from "@/components/learn/task-scheduling-reliability-lab";
 import { TaskSchedulingQuiz } from "@/components/learn/task-scheduling-quiz";
+import { ConfigurationManagementDesiredStateLab } from "@/components/learn/configuration-management-desired-state-lab";
+import { ConfigurationManagementDriftInvestigation } from "@/components/learn/configuration-management-drift-investigation";
+import { ConfigurationManagementDeclarativeBuilder } from "@/components/learn/configuration-management-declarative-builder";
+import { ConfigurationManagementIdempotencySimulator } from "@/components/learn/configuration-management-idempotency-simulator";
+import { ConfigurationManagementInventoryLab } from "@/components/learn/configuration-management-inventory-lab";
+import { ConfigurationManagementWorkflow } from "@/components/learn/configuration-management-workflow";
+import { ConfigurationManagementQuiz } from "@/components/learn/configuration-management-quiz";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -339,7 +346,8 @@ function resolveTerminalFilesystem(
     preset === "automation-fundamentals" ||
     preset === "advanced-bash-scripting" ||
     preset === "bash-error-handling" ||
-    preset === "task-scheduling"
+    preset === "task-scheduling" ||
+    preset === "configuration-management"
   ) {
     return undefined;
   }
@@ -525,6 +533,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           advancedBashScripting={block.preset === "advanced-bash-scripting"}
           bashErrorHandling={block.preset === "bash-error-handling"}
           taskScheduling={block.preset === "task-scheduling"}
+          configurationManagement={block.preset === "configuration-management"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -1138,6 +1147,27 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "task-scheduling-quiz") {
         return <TaskSchedulingQuiz />;
+      }
+      if (block.id === "configuration-management-desired-state-lab") {
+        return <ConfigurationManagementDesiredStateLab />;
+      }
+      if (block.id === "configuration-management-drift-investigation") {
+        return <ConfigurationManagementDriftInvestigation />;
+      }
+      if (block.id === "configuration-management-declarative-builder") {
+        return <ConfigurationManagementDeclarativeBuilder />;
+      }
+      if (block.id === "configuration-management-idempotency-simulator") {
+        return <ConfigurationManagementIdempotencySimulator />;
+      }
+      if (block.id === "configuration-management-inventory-lab") {
+        return <ConfigurationManagementInventoryLab />;
+      }
+      if (block.id === "configuration-management-workflow") {
+        return <ConfigurationManagementWorkflow />;
+      }
+      if (block.id === "configuration-management-quiz") {
+        return <ConfigurationManagementQuiz />;
       }
       return <FilesystemPractice />;
     case "panel":
