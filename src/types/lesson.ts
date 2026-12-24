@@ -88,7 +88,8 @@ export type LessonTerminalPreset =
   | "application-performance"
   | "performance-optimization"
   | "linux-performance-challenge"
-  | "automation-fundamentals";
+  | "automation-fundamentals"
+  | "advanced-bash-scripting";
 
 export type LessonBlock =
   | {
@@ -329,7 +330,13 @@ export type LessonBlock =
         | "automation-fundamentals-decision-lab"
         | "automation-fundamentals-idempotency-lab"
         | "automation-fundamentals-workflow"
-        | "automation-fundamentals-quiz";
+        | "automation-fundamentals-quiz"
+        | "advanced-bash-structure-explorer"
+        | "advanced-bash-argument-inspector"
+        | "advanced-bash-function-array-lab"
+        | "advanced-bash-control-flow-lab"
+        | "advanced-bash-report-builder"
+        | "advanced-bash-scripting-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.

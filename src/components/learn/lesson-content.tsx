@@ -60,6 +60,12 @@ import { AutomationFundamentalsDecisionLab } from "@/components/learn/automation
 import { AutomationFundamentalsIdempotencyLab } from "@/components/learn/automation-fundamentals-idempotency-lab";
 import { AutomationFundamentalsWorkflow } from "@/components/learn/automation-fundamentals-workflow";
 import { AutomationFundamentalsQuiz } from "@/components/learn/automation-fundamentals-quiz";
+import { AdvancedBashStructureExplorer } from "@/components/learn/advanced-bash-structure-explorer";
+import { AdvancedBashArgumentInspector } from "@/components/learn/advanced-bash-argument-inspector";
+import { AdvancedBashFunctionArrayLab } from "@/components/learn/advanced-bash-function-array-lab";
+import { AdvancedBashControlFlowLab } from "@/components/learn/advanced-bash-control-flow-lab";
+import { AdvancedBashReportBuilder } from "@/components/learn/advanced-bash-report-builder";
+import { AdvancedBashScriptingQuiz } from "@/components/learn/advanced-bash-scripting-quiz";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -317,7 +323,8 @@ function resolveTerminalFilesystem(
     preset === "application-performance" ||
     preset === "performance-optimization" ||
     preset === "linux-performance-challenge" ||
-    preset === "automation-fundamentals"
+    preset === "automation-fundamentals" ||
+    preset === "advanced-bash-scripting"
   ) {
     return undefined;
   }
@@ -500,6 +507,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           performanceOptimization={block.preset === "performance-optimization"}
           performanceChallenge={block.preset === "linux-performance-challenge"}
           automationFundamentals={block.preset === "automation-fundamentals"}
+          advancedBashScripting={block.preset === "advanced-bash-scripting"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -1056,6 +1064,24 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "automation-fundamentals-quiz") {
         return <AutomationFundamentalsQuiz />;
+      }
+      if (block.id === "advanced-bash-structure-explorer") {
+        return <AdvancedBashStructureExplorer />;
+      }
+      if (block.id === "advanced-bash-argument-inspector") {
+        return <AdvancedBashArgumentInspector />;
+      }
+      if (block.id === "advanced-bash-function-array-lab") {
+        return <AdvancedBashFunctionArrayLab />;
+      }
+      if (block.id === "advanced-bash-control-flow-lab") {
+        return <AdvancedBashControlFlowLab />;
+      }
+      if (block.id === "advanced-bash-report-builder") {
+        return <AdvancedBashReportBuilder />;
+      }
+      if (block.id === "advanced-bash-scripting-quiz") {
+        return <AdvancedBashScriptingQuiz />;
       }
       return <FilesystemPractice />;
     case "panel":
