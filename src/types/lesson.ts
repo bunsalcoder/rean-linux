@@ -91,7 +91,8 @@ export type LessonTerminalPreset =
   | "automation-fundamentals"
   | "advanced-bash-scripting"
   | "bash-error-handling"
-  | "task-scheduling";
+  | "task-scheduling"
+  | "configuration-management";
 
 export type LessonBlock =
   | {
@@ -351,7 +352,14 @@ export type LessonBlock =
         | "task-scheduling-decision-lab"
         | "task-scheduling-job-simulator"
         | "task-scheduling-reliability-lab"
-        | "task-scheduling-quiz";
+        | "task-scheduling-quiz"
+        | "configuration-management-desired-state-lab"
+        | "configuration-management-drift-investigation"
+        | "configuration-management-declarative-builder"
+        | "configuration-management-idempotency-simulator"
+        | "configuration-management-inventory-lab"
+        | "configuration-management-workflow"
+        | "configuration-management-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.

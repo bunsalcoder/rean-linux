@@ -28,7 +28,6 @@ export const taskSchedulingLesson = {
     next: {
       label: "Configuration Management Fundamentals",
       href: "/learn/automation/configuration-management",
-      unavailable: true,
     },
   },
   intro: [
@@ -611,7 +610,7 @@ WantedBy=timers.target`,
         {
           type: "callout",
           title: "Next up",
-          text: "Next: **Configuration Management Fundamentals** (coming soon) — desired state, drift, and declarative versus imperative automation.",
+          text: "Next: [Configuration Management Fundamentals](/learn/automation/configuration-management) — desired state, drift, and declarative versus imperative automation.",
         },
       ],
     },

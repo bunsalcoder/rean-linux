@@ -162,7 +162,7 @@ export const automationLessons: readonly AutomationLesson[] = [
       "Learn desired state, idempotency, drift, and declarative versus imperative approaches.",
     duration: "25–30 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/automation/configuration-management",
     topics: [
       "Desired state",
