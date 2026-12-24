@@ -73,6 +73,12 @@ import { BashErrorHandlingRetrySimulator } from "@/components/learn/bash-error-h
 import { BashErrorHandlingTrapCleanupSimulator } from "@/components/learn/bash-error-handling-trap-cleanup-simulator";
 import { BashErrorHandlingLoggingLab } from "@/components/learn/bash-error-handling-logging-lab";
 import { BashErrorHandlingQuiz } from "@/components/learn/bash-error-handling-quiz";
+import { TaskSchedulingCronBuilder } from "@/components/learn/task-scheduling-cron-builder";
+import { TaskSchedulingInterpretationQuiz } from "@/components/learn/task-scheduling-interpretation-quiz";
+import { TaskSchedulingDecisionLab } from "@/components/learn/task-scheduling-decision-lab";
+import { TaskSchedulingJobSimulator } from "@/components/learn/task-scheduling-job-simulator";
+import { TaskSchedulingReliabilityLab } from "@/components/learn/task-scheduling-reliability-lab";
+import { TaskSchedulingQuiz } from "@/components/learn/task-scheduling-quiz";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -332,7 +338,8 @@ function resolveTerminalFilesystem(
     preset === "linux-performance-challenge" ||
     preset === "automation-fundamentals" ||
     preset === "advanced-bash-scripting" ||
-    preset === "bash-error-handling"
+    preset === "bash-error-handling" ||
+    preset === "task-scheduling"
   ) {
     return undefined;
   }
@@ -517,6 +524,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           automationFundamentals={block.preset === "automation-fundamentals"}
           advancedBashScripting={block.preset === "advanced-bash-scripting"}
           bashErrorHandling={block.preset === "bash-error-handling"}
+          taskScheduling={block.preset === "task-scheduling"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -1112,6 +1120,24 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "bash-error-handling-quiz") {
         return <BashErrorHandlingQuiz />;
+      }
+      if (block.id === "task-scheduling-cron-builder") {
+        return <TaskSchedulingCronBuilder />;
+      }
+      if (block.id === "task-scheduling-interpretation-quiz") {
+        return <TaskSchedulingInterpretationQuiz />;
+      }
+      if (block.id === "task-scheduling-decision-lab") {
+        return <TaskSchedulingDecisionLab />;
+      }
+      if (block.id === "task-scheduling-job-simulator") {
+        return <TaskSchedulingJobSimulator />;
+      }
+      if (block.id === "task-scheduling-reliability-lab") {
+        return <TaskSchedulingReliabilityLab />;
+      }
+      if (block.id === "task-scheduling-quiz") {
+        return <TaskSchedulingQuiz />;
       }
       return <FilesystemPractice />;
     case "panel":

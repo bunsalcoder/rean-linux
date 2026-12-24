@@ -90,7 +90,8 @@ export type LessonTerminalPreset =
   | "linux-performance-challenge"
   | "automation-fundamentals"
   | "advanced-bash-scripting"
-  | "bash-error-handling";
+  | "bash-error-handling"
+  | "task-scheduling";
 
 export type LessonBlock =
   | {
@@ -344,7 +345,13 @@ export type LessonBlock =
         | "bash-error-handling-retry-simulator"
         | "bash-error-handling-trap-cleanup-simulator"
         | "bash-error-handling-logging-lab"
-        | "bash-error-handling-quiz";
+        | "bash-error-handling-quiz"
+        | "task-scheduling-cron-builder"
+        | "task-scheduling-interpretation-quiz"
+        | "task-scheduling-decision-lab"
+        | "task-scheduling-job-simulator"
+        | "task-scheduling-reliability-lab"
+        | "task-scheduling-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.
