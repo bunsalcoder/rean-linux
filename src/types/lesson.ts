@@ -89,7 +89,8 @@ export type LessonTerminalPreset =
   | "performance-optimization"
   | "linux-performance-challenge"
   | "automation-fundamentals"
-  | "advanced-bash-scripting";
+  | "advanced-bash-scripting"
+  | "bash-error-handling";
 
 export type LessonBlock =
   | {
@@ -336,7 +337,14 @@ export type LessonBlock =
         | "advanced-bash-function-array-lab"
         | "advanced-bash-control-flow-lab"
         | "advanced-bash-report-builder"
-        | "advanced-bash-scripting-quiz";
+        | "advanced-bash-scripting-quiz"
+        | "bash-error-handling-exit-status-explorer"
+        | "bash-error-handling-strict-mode-lab"
+        | "bash-error-handling-validation-lab"
+        | "bash-error-handling-retry-simulator"
+        | "bash-error-handling-trap-cleanup-simulator"
+        | "bash-error-handling-logging-lab"
+        | "bash-error-handling-quiz";
       /**
        * Which panel to render for the Linux Essentials Challenge exercise.
        * Required when `id` is `linux-essentials-challenge-practice`.

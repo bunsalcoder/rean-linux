@@ -111,7 +111,7 @@ export const automationLessons: readonly AutomationLesson[] = [
       "Make scripts safer with validation, logging, traps, debugging, and defensive patterns.",
     duration: "25–30 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/automation/bash-error-handling",
     topics: [
       "Exit status",

@@ -66,6 +66,13 @@ import { AdvancedBashFunctionArrayLab } from "@/components/learn/advanced-bash-f
 import { AdvancedBashControlFlowLab } from "@/components/learn/advanced-bash-control-flow-lab";
 import { AdvancedBashReportBuilder } from "@/components/learn/advanced-bash-report-builder";
 import { AdvancedBashScriptingQuiz } from "@/components/learn/advanced-bash-scripting-quiz";
+import { BashErrorHandlingExitStatusExplorer } from "@/components/learn/bash-error-handling-exit-status-explorer";
+import { BashErrorHandlingStrictModeLab } from "@/components/learn/bash-error-handling-strict-mode-lab";
+import { BashErrorHandlingValidationLab } from "@/components/learn/bash-error-handling-validation-lab";
+import { BashErrorHandlingRetrySimulator } from "@/components/learn/bash-error-handling-retry-simulator";
+import { BashErrorHandlingTrapCleanupSimulator } from "@/components/learn/bash-error-handling-trap-cleanup-simulator";
+import { BashErrorHandlingLoggingLab } from "@/components/learn/bash-error-handling-logging-lab";
+import { BashErrorHandlingQuiz } from "@/components/learn/bash-error-handling-quiz";
 import { SystemServicesPractice } from "@/components/learn/system-services-practice";
 import { SystemServicesQuiz } from "@/components/learn/system-services-quiz";
 import { LogsAndJournaldPractice } from "@/components/learn/logs-and-journald-practice";
@@ -324,7 +331,8 @@ function resolveTerminalFilesystem(
     preset === "performance-optimization" ||
     preset === "linux-performance-challenge" ||
     preset === "automation-fundamentals" ||
-    preset === "advanced-bash-scripting"
+    preset === "advanced-bash-scripting" ||
+    preset === "bash-error-handling"
   ) {
     return undefined;
   }
@@ -508,6 +516,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           performanceChallenge={block.preset === "linux-performance-challenge"}
           automationFundamentals={block.preset === "automation-fundamentals"}
           advancedBashScripting={block.preset === "advanced-bash-scripting"}
+          bashErrorHandling={block.preset === "bash-error-handling"}
           filesystem={resolveTerminalFilesystem(
             block.preset,
             block.includeNotes,
@@ -1082,6 +1091,27 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       }
       if (block.id === "advanced-bash-scripting-quiz") {
         return <AdvancedBashScriptingQuiz />;
+      }
+      if (block.id === "bash-error-handling-exit-status-explorer") {
+        return <BashErrorHandlingExitStatusExplorer />;
+      }
+      if (block.id === "bash-error-handling-strict-mode-lab") {
+        return <BashErrorHandlingStrictModeLab />;
+      }
+      if (block.id === "bash-error-handling-validation-lab") {
+        return <BashErrorHandlingValidationLab />;
+      }
+      if (block.id === "bash-error-handling-retry-simulator") {
+        return <BashErrorHandlingRetrySimulator />;
+      }
+      if (block.id === "bash-error-handling-trap-cleanup-simulator") {
+        return <BashErrorHandlingTrapCleanupSimulator />;
+      }
+      if (block.id === "bash-error-handling-logging-lab") {
+        return <BashErrorHandlingLoggingLab />;
+      }
+      if (block.id === "bash-error-handling-quiz") {
+        return <BashErrorHandlingQuiz />;
       }
       return <FilesystemPractice />;
     case "panel":

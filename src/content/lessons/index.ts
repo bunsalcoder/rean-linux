@@ -53,6 +53,7 @@ import { performanceOptimizationLesson } from "@/content/lessons/performance/opt
 import { performanceChallengeLesson } from "@/content/lessons/performance/challenge";
 import { automationFundamentalsLesson } from "@/content/lessons/automation/fundamentals";
 import { advancedBashScriptingLesson } from "@/content/lessons/automation/advanced-bash-scripting";
+import { bashErrorHandlingLesson } from "@/content/lessons/automation/bash-error-handling";
 import type { Lesson, LessonLevel } from "@/types/lesson";
 
 export const lessons = [
@@ -111,6 +112,7 @@ export const lessons = [
   performanceChallengeLesson,
   automationFundamentalsLesson,
   advancedBashScriptingLesson,
+  bashErrorHandlingLesson,
 ] as const satisfies readonly Lesson[];
 
 export type LessonSlug = (typeof lessons)[number]["slug"];
