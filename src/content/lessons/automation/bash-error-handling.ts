@@ -29,7 +29,6 @@ export const bashErrorHandlingLesson = {
     next: {
       label: "Task Scheduling and Automation",
       href: "/learn/automation/task-scheduling",
-      unavailable: true,
     },
   },
   intro: [
@@ -570,7 +569,7 @@ log_error() {
         {
           type: "callout",
           title: "Next up",
-          text: "Next: **Task Scheduling and Automation** (coming soon) — cron, systemd timers, and detecting failure in scheduled jobs.",
+          text: "Next: [Task Scheduling and Automation](/learn/automation/task-scheduling) — cron, systemd timers, job reliability, and monitoring scheduled work.",
         },
       ],
     },

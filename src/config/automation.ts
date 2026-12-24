@@ -135,9 +135,9 @@ export const automationLessons: readonly AutomationLesson[] = [
     title: "Task Scheduling and Automation",
     description:
       "Automate recurring work with cron and systemd timers, including logging and failure detection.",
-    duration: "25–30 min",
+    duration: "30–40 min",
     difficulty: "Advanced",
-    status: "coming-soon",
+    status: "available",
     href: "/learn/automation/task-scheduling",
     topics: [
       "Cron",
